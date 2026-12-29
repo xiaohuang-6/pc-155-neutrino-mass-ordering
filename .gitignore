@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.so
+*.o
+*.pdf
+*.tex
+build/
+tmp/
+.pytest_cache/
+cpp/crosscheck

@@ -1,0 +1,376 @@
+{
+  "T0_scan_at_Tobs_4_86": {
+    "CLs_small_T0_sup_invBF": 0.08803683258237256,
+    "T0_minimax_p_IO_sup": 0.013743168055755173,
+    "cls_strictly_decreasing_verified": true,
+    "rows": [
+      {
+        "1_minus_p_NO": 9.440078173778534e-08,
+        "CLs": 0.08146958761143994,
+        "T0": 0.2,
+        "Z_1sided_p_IO": 5.657251983074468,
+        "p_IO": 7.690792758374923e-09,
+        "ratio_CLs_to_invBF": 0.9254034387846938
+      },
+      {
+        "1_minus_p_NO": 0.0010246754736705826,
+        "CLs": 0.07348243022494196,
+        "T0": 0.5,
+        "Z_1sided_p_IO": 3.7900923471598946,
+        "p_IO": 7.529564399720794e-05,
+        "ratio_CLs_to_invBF": 0.8346782598770506
+      },
+      {
+        "1_minus_p_NO": 0.026803418877054962,
+        "CLs": 0.06323111342814938,
+        "T0": 1.0,
+        "Z_1sided_p_IO": 2.93,
+        "p_IO": 0.0016948100192772624,
+        "ratio_CLs_to_invBF": 0.7182347612175454
+      },
+      {
+        "1_minus_p_NO": 0.15596928319362233,
+        "CLs": 0.049024165947247816,
+        "T0": 2.0,
+        "Z_1sided_p_IO": 2.425376259469858,
+        "p_IO": 0.0076462640219574305,
+        "ratio_CLs_to_invBF": 0.5568597200652109
+      },
+      {
+        "1_minus_p_NO": 0.5,
+        "CLs": 0.027486336111510346,
+        "T0": 4.86,
+        "Z_1sided_p_IO": 2.2045407685048604,
+        "p_IO": 0.013743168055755173,
+        "ratio_CLs_to_invBF": 0.3122140507019318
+      },
+      {
+        "1_minus_p_NO": 0.7105796265580997,
+        "CLs": 0.016187629147283,
+        "T0": 8.0,
+        "Z_1sided_p_IO": 2.2733483015147504,
+        "p_IO": 0.011502599474337363,
+        "ratio_CLs_to_invBF": 0.18387337063878212
+      },
+      {
+        "1_minus_p_NO": 0.9047444040045693,
+        "CLs": 0.00571978641687935,
+        "T0": 15.0,
+        "Z_1sided_p_IO": 2.5639149751893098,
+        "p_IO": 0.005174944752772938,
+        "ratio_CLs_to_invBF": 0.06497037943212658
+      },
+      {
+        "1_minus_p_NO": 0.9972657818057623,
+        "CLs": 0.00019573169598386303,
+        "T0": 40.0,
+        "Z_1sided_p_IO": 3.5464943958788373,
+        "p_IO": 0.00019519652281951497,
+        "ratio_CLs_to_invBF": 0.0022232932539993948
+      },
+      {
+        "1_minus_p_NO": 0.9999990175441527,
+        "CLs": 7.899334718724088e-08,
+        "T0": 100.0,
+        "Z_1sided_p_IO": 5.243,
+        "p_IO": 7.899326957976504e-08,
+        "ratio_CLs_to_invBF": 8.972761158044839e-07
+      },
+      {
+        "1_minus_p_NO": 1.0,
+        "CLs": 7.434869189780035e-30,
+        "T0": 500.0,
+        "Z_1sided_p_IO": 11.289012791205439,
+        "p_IO": 7.434869189780035e-30,
+        "ratio_CLs_to_invBF": 8.445180240694738e-29
+      },
+      {
+        "1_minus_p_NO": 1.0,
+        "CLs": 1.4046932545577846e-111,
+        "T0": 2000.0,
+        "Z_1sided_p_IO": Infinity,
+        "p_IO": 1.4046932545577846e-111,
+        "ratio_CLs_to_invBF": 1.5955745037095344e-110
+      }
+    ]
+  },
+  "arcsine_gauss_delta_cp_convolution": {
+    "A_delta_eV2": 9.845568613091373e-06,
+    "case_T0_25_0": {
+      "T0_delta_range": [
+        17.288422710680656,
+        34.129724522984965
+      ],
+      "T0_mean": 25.0,
+      "T_obs": 25.0,
+      "arcsine_gauss_1m_p_NO": 0.4889553471633695,
+      "arcsine_gauss_2lnBF": 25.0,
+      "arcsine_gauss_BF": 268337.2865208745,
+      "arcsine_gauss_CLs": 4.900382712876173e-07,
+      "arcsine_gauss_Z_1sided": 5.034453625443854,
+      "arcsine_gauss_Z_2sided": 5.16564839995361,
+      "arcsine_gauss_p_IO": 2.3960683306077436e-07,
+      "n_cheb_quad": 256,
+      "pure_gauss_2lnBF": 25.0,
+      "pure_gauss_BF": 268337.2865208745,
+      "pure_gauss_CLs": 5.733031437583878e-07,
+      "pure_gauss_p_IO": 2.866515718791939e-07
+    },
+    "case_T0_4_86": {
+      "T0_delta_range": [
+        3.36086937495632,
+        6.634818447268277
+      ],
+      "T0_mean": 4.86,
+      "T_obs": 4.86,
+      "arcsine_gauss_1m_p_NO": 0.49395672938059426,
+      "arcsine_gauss_2lnBF": 4.86,
+      "arcsine_gauss_BF": 11.358882080001456,
+      "arcsine_gauss_CLs": 0.026717243306090457,
+      "arcsine_gauss_Z_1sided": 2.220360232723909,
+      "arcsine_gauss_Z_2sided": 2.4784039964212936,
+      "arcsine_gauss_p_IO": 0.013197162121542018,
+      "n_cheb_quad": 256,
+      "pure_gauss_2lnBF": 4.86,
+      "pure_gauss_BF": 11.358882080001456,
+      "pure_gauss_CLs": 0.02748633611151034,
+      "pure_gauss_p_IO": 0.013743168055755171
+    },
+    "case_T0_4_86_mc_200k": {
+      "mc_1m_p_NO": 0.49373999999999996,
+      "mc_CLs": 0.027828411714667642,
+      "mc_p_IO": 0.01374,
+      "mc_p_IO_se": 0.00026029994621589917,
+      "n_samples": 200000,
+      "seed": 155032026
+    },
+    "case_T0_9_0": {
+      "T0_delta_range": [
+        6.223832175845037,
+        12.286700828274586
+      ],
+      "T0_mean": 9.0,
+      "T_obs": 9.0,
+      "arcsine_gauss_1m_p_NO": 0.492137126996844,
+      "arcsine_gauss_2lnBF": 9.0,
+      "arcsine_gauss_BF": 90.01713130052181,
+      "arcsine_gauss_CLs": 0.002556706746613206,
+      "arcsine_gauss_Z_1sided": 3.0213502739902087,
+      "arcsine_gauss_Z_2sided": 3.2253357057406786,
+      "arcsine_gauss_p_IO": 0.0012582503128516713,
+      "n_cheb_quad": 256,
+      "pure_gauss_2lnBF": 9.0,
+      "pure_gauss_BF": 90.01713130052181,
+      "pure_gauss_CLs": 0.002699796063260189,
+      "pure_gauss_p_IO": 0.0013498980316300946
+    },
+    "dmu_SBL_eV2": 5.845975199999999e-05,
+    "quad_convergence_128_vs_256": "0.000e+00",
+    "sigma_eff_at_T0_4_86_eV2": 2.6517882016601544e-05
+  },
+  "juno_207d_check": {
+    "Z_1sided_exact": 2.059984736702053,
+    "Z_2sided_exact": 2.3320131383270994,
+    "bayes_factor_kappa": 10.18,
+    "dchi2_minus_two_ln_kappa": 0.21914997775524664,
+    "p_io_1sided": 0.0197,
+    "two_ln_kappa": 4.640850022244753
+  },
+  "landmark_dec2026_calibration": [
+    {
+      "CLs_at_T0_eq_Tobs": 0.8230632737581215,
+      "CLs_sup_exp_minus_T_over_2": 0.9753099120283326,
+      "SBB_BF_NO_IO_at_pmax": 1.0,
+      "T_obs": 0.05,
+      "label": "JUNO+DYB (2609.37895v2)",
+      "minimax_Z_1sided": 0.22360679774997896,
+      "minimax_p_IO_sup": 0.41153163687906075,
+      "pi0_crit_for_10to1_odds": 0.9070035541554972,
+      "pi0_crit_for_3to1_odds": 0.7452832660736265,
+      "simple_BF_NO_IO": 1.0253151205244289
+    },
+    {
+      "CLs_at_T0_eq_Tobs": 0.14729913862267605,
+      "CLs_sup_exp_minus_T_over_2": 0.3499377491111553,
+      "SBB_BF_NO_IO_at_pmax": 1.9149390580891232,
+      "T_obs": 2.1,
+      "label": "NuFIT7 no-ATM (2612.27390v1)",
+      "minimax_Z_1sided": 1.449137674618944,
+      "minimax_p_IO_sup": 0.07364956931133802,
+      "pi0_crit_for_10to1_odds": 0.7777470323449225,
+      "pi0_crit_for_3to1_odds": 0.5121506794334232,
+      "simple_BF_NO_IO": 2.857651118063164
+    },
+    {
+      "CLs_at_T0_eq_Tobs": 0.04550026389635842,
+      "CLs_sup_exp_minus_T_over_2": 0.1353352832366127,
+      "SBB_BF_NO_IO_at_pmax": 4.274291092687136,
+      "T_obs": 4.0,
+      "label": "Bari ALL-Atmos (2612.34662v1)",
+      "minimax_Z_1sided": 2.0,
+      "minimax_p_IO_sup": 0.02275013194817921,
+      "pi0_crit_for_10to1_odds": 0.5750743423396601,
+      "pi0_crit_for_3to1_odds": 0.2887654057724061,
+      "simple_BF_NO_IO": 7.38905609893065
+    },
+    {
+      "CLs_at_T0_eq_Tobs": 0.027486336111510346,
+      "CLs_sup_exp_minus_T_over_2": 0.08803683258237256,
+      "SBB_BF_NO_IO_at_pmax": 6.243721952280097,
+      "T_obs": 4.86,
+      "label": "JUNO+DYB+LBL (2609.37895v2)",
+      "minimax_Z_1sided": 2.2045407685048604,
+      "minimax_p_IO_sup": 0.013743168055755173,
+      "pi0_crit_for_10to1_odds": 0.4681892976675546,
+      "pi0_crit_for_3to1_odds": 0.20892991413156697,
+      "simple_BF_NO_IO": 11.358882080001456
+    },
+    {
+      "CLs_at_T0_eq_Tobs": 0.025347318677468263,
+      "CLs_sup_exp_minus_T_over_2": 0.0820849986238988,
+      "SBB_BF_NO_IO_at_pmax": 6.645046748460661,
+      "T_obs": 5.0,
+      "label": "NuFIT7 ATM-IC23 (2612.27390v1)",
+      "minimax_Z_1sided": 2.23606797749979,
+      "minimax_p_IO_sup": 0.012673659338734131,
+      "pi0_crit_for_10to1_odds": 0.45080593812918907,
+      "pi0_crit_for_3to1_odds": 0.19759599495081878,
+      "simple_BF_NO_IO": 12.182493960703473
+    },
+    {
+      "CLs_at_T0_eq_Tobs": 0.01505517186113036,
+      "CLs_sup_exp_minus_T_over_2": 0.0520786605759657,
+      "SBB_BF_NO_IO_at_pmax": 9.995711004444637,
+      "T_obs": 5.91,
+      "label": "Machado-Pinheiro Acc+IC (2611.13629v1)",
+      "minimax_Z_1sided": 2.4310491562286436,
+      "minimax_p_IO_sup": 0.00752758593056518,
+      "pi0_crit_for_10to1_odds": 0.3424455500773666,
+      "pi0_crit_for_3to1_odds": 0.1351246494633523,
+      "simple_BF_NO_IO": 19.20172271983316
+    },
+    {
+      "CLs_at_T0_eq_Tobs": 0.006933947606081337,
+      "CLs_sup_exp_minus_T_over_2": 0.026121409853918233,
+      "SBB_BF_NO_IO_at_pmax": 18.732486749007318,
+      "T_obs": 7.29,
+      "label": "Bari ALL-JUNO (2612.34662v1)",
+      "minimax_Z_1sided": 2.7,
+      "minimax_p_IO_sup": 0.0034669738030406686,
+      "pi0_crit_for_10to1_odds": 0.20711320848834228,
+      "pi0_crit_for_3to1_odds": 0.07266953726163727,
+      "simple_BF_NO_IO": 38.28277285155798
+    },
+    {
+      "CLs_at_T0_eq_Tobs": 0.004782241413390505,
+      "CLs_sup_exp_minus_T_over_2": 0.018685639337732773,
+      "SBB_BF_NO_IO_at_pmax": 25.489145857943768,
+      "T_obs": 7.96,
+      "label": "Li-Liu 7-exp external (2612.31365v1)",
+      "minimax_Z_1sided": 2.821347195933177,
+      "minimax_p_IO_sup": 0.0023911207066952527,
+      "pi0_crit_for_10to1_odds": 0.15743808132137008,
+      "pi0_crit_for_3to1_odds": 0.053081341599144495,
+      "simple_BF_NO_IO": 53.51703422749116
+    },
+    {
+      "CLs_at_T0_eq_Tobs": 0.0009668482847675545,
+      "CLs_sup_exp_minus_T_over_2": 0.004317840007633079,
+      "SBB_BF_NO_IO_at_pmax": 99.67585648092368,
+      "T_obs": 10.89,
+      "label": "Combined Atm no-JUNO (2610.12208v2)",
+      "minimax_Z_1sided": 3.3,
+      "minimax_p_IO_sup": 0.0004834241423837772,
+      "pi0_crit_for_10to1_odds": 0.04139119451972105,
+      "pi0_crit_for_3to1_odds": 0.012787872066041496,
+      "simple_BF_NO_IO": 231.59727971212448
+    },
+    {
+      "CLs_at_T0_eq_Tobs": 0.00017334378216411232,
+      "CLs_sup_exp_minus_T_over_2": 0.0008674089573070024,
+      "SBB_BF_NO_IO_at_pmax": 453.7938683089766,
+      "T_obs": 14.1,
+      "label": "Valencia Dec 2026 (2612.18488v1)",
+      "minimax_Z_1sided": 3.7549966711037177,
+      "minimax_p_IO_sup": 8.667189108205616e-05,
+      "pi0_crit_for_10to1_odds": 0.008599496767822604,
+      "pi0_crit_for_3to1_odds": 0.0025954728626923673,
+      "simple_BF_NO_IO": 1152.8587427833877
+    },
+    {
+      "CLs_at_T0_eq_Tobs": 0.0001643705129760815,
+      "CLs_sup_exp_minus_T_over_2": 0.0008251049232659043,
+      "SBB_BF_NO_IO_at_pmax": 475.863006778338,
+      "T_obs": 14.2,
+      "label": "NuFIT7 ATM-tables (2612.27390v1)",
+      "minimax_Z_1sided": 3.7682887362833544,
+      "minimax_p_IO_sup": 8.218525648804075e-05,
+      "pi0_crit_for_10to1_odds": 0.00818352655218023,
+      "pi0_crit_for_3to1_odds": 0.0024692027158455558,
+      "simple_BF_NO_IO": 1211.9670744925768
+    },
+    {
+      "CLs_at_T0_eq_Tobs": 0.00010196328868634191,
+      "CLs_sup_exp_minus_T_over_2": 0.0005261101271160636,
+      "SBB_BF_NO_IO_at_pmax": 730.0573360271962,
+      "T_obs": 15.1,
+      "label": "Combined Atm+JUNO (2610.12208v2)",
+      "minimax_Z_1sided": 3.8858718455450894,
+      "minimax_p_IO_sup": 5.0981644343170954e-05,
+      "pi0_crit_for_10to1_odds": 0.0052335669454512184,
+      "pi0_crit_for_3to1_odds": 0.0015758431801806713,
+      "simple_BF_NO_IO": 1900.7427313395792
+    },
+    {
+      "CLs_at_T0_eq_Tobs": 9.619268803520543e-05,
+      "CLs_sup_exp_minus_T_over_2": 0.0004979554215032737,
+      "SBB_BF_NO_IO_at_pmax": 769.3188921447079,
+      "T_obs": 15.21,
+      "label": "Bari Dec 2026 ALL (2612.34662v1)",
+      "minimax_Z_1sided": 3.9,
+      "minimax_p_IO_sup": 4.8096344017602716e-05,
+      "pi0_crit_for_10to1_odds": 0.004954881115887135,
+      "pi0_crit_for_3to1_odds": 0.001491637956887165,
+      "simple_BF_NO_IO": 2008.211893709497
+    }
+  ],
+  "median_sensitivity_thresholds": [
+    {
+      "T0_median_1sided_pIO": 4.0,
+      "T0_median_CLs_eq_2sided_pIO": 5.187484,
+      "required_sigma_dm2_for_1sided_1e-6": 29.2299,
+      "required_sigma_dm2_for_CLs_1e-6": 25.6672,
+      "target_sigma": 2.0
+    },
+    {
+      "T0_median_1sided_pIO": 9.0,
+      "T0_median_CLs_eq_2sided_pIO": 10.273018,
+      "required_sigma_dm2_for_1sided_1e-6": 19.4866,
+      "required_sigma_dm2_for_CLs_1e-6": 18.2393,
+      "target_sigma": 3.0
+    },
+    {
+      "T0_median_1sided_pIO": 16.0,
+      "T0_median_CLs_eq_2sided_pIO": 17.314789,
+      "required_sigma_dm2_for_1sided_1e-6": 14.6149,
+      "required_sigma_dm2_for_CLs_1e-6": 14.0491,
+      "target_sigma": 4.0
+    },
+    {
+      "T0_median_1sided_pIO": 25.0,
+      "T0_median_CLs_eq_2sided_pIO": 26.337612,
+      "required_sigma_dm2_for_1sided_1e-6": 11.692,
+      "required_sigma_dm2_for_CLs_1e-6": 11.3912,
+      "target_sigma": 5.0
+    }
+  ],
+  "precision_dps": 80,
+  "sympy_identities": {
+    "CLs_small_T0_limit": "exp(-Tobs/2) == 1/BF (strictly decreasing in T0 -> 0 as T0 -> +inf)",
+    "SBB_extremum_at_inv_e": "1",
+    "dz_io_dT0": "(T0 - Tobs)/(4*T0**(3/2))",
+    "log_mills_ratio_exponent_diff": "-Tobs/2",
+    "unique_minimizer_T0_star": "Tobs"
+  },
+  "theorem": "T3_binary_hypothesis_testing_minimax_CLs_arcsine_gauss_bayes"
+}

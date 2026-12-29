@@ -1,0 +1,272 @@
+{
+  "a_mumu_O_s13_2_analytic_shift_1e-6_eV2": 0.603574,
+  "a_mumu_scan": [
+    {
+      "O_s13_2_shift_1e-6_eV2": 0.392173,
+      "a_mumu_NPF_O1": 0.43597302,
+      "a_mumu_exact": 0.4412378,
+      "delta_cp_deg": 0
+    },
+    {
+      "O_s13_2_shift_1e-6_eV2": 0.591363,
+      "a_mumu_NPF_O1": 0.3038,
+      "a_mumu_exact": 0.31173883,
+      "delta_cp_deg": 90
+    },
+    {
+      "O_s13_2_shift_1e-6_eV2": 0.790554,
+      "a_mumu_NPF_O1": 0.17162698,
+      "a_mumu_exact": 0.18223986,
+      "delta_cp_deg": 180
+    },
+    {
+      "O_s13_2_shift_1e-6_eV2": 0.591363,
+      "a_mumu_NPF_O1": 0.3038,
+      "a_mumu_exact": 0.31173883,
+      "delta_cp_deg": 270
+    }
+  ],
+  "cardano_benchmarks": [
+    {
+      "E_GeV": 0.6,
+      "L_km": 295.0,
+      "P_mue_NO_nu": "0.05275120329184100",
+      "P_mumu_NO_nu": "0.006153341952647570",
+      "VCC_eV": "9.8031444680000e-14",
+      "dm21_duality_breaking_mue": "1.303703e-02",
+      "dm21_duality_breaking_mumu": "1.391500e-03",
+      "exact_duality_residual": "1.441e-81",
+      "m2_eff_IO_1e-3_eV2": [
+        "-2.5034830535820",
+        "0.039870403546965",
+        "0.14974038365104"
+      ],
+      "m2_eff_NO_1e-3_eV2": [
+        "0.039843989585112",
+        "0.14952452429033",
+        "2.5087592197406"
+      ],
+      "name": "T2K_295km",
+      "rho_gcm3": 2.6
+    },
+    {
+      "E_GeV": 2.0,
+      "L_km": 810.0,
+      "P_mue_NO_nu": "0.04898234437483069",
+      "P_mumu_NO_nu": "0.1005268665634276",
+      "VCC_eV": "1.0708050111200e-13",
+      "dm21_duality_breaking_mue": "4.618641e-03",
+      "dm21_duality_breaking_mumu": "3.301005e-02",
+      "exact_duality_residual": "1.054e-81",
+      "m2_eff_IO_1e-3_eV2": [
+        "-2.4977837330797",
+        "0.048881765708775",
+        "0.44571397181891"
+      ],
+      "m2_eff_NO_1e-3_eV2": [
+        "0.048857547739153",
+        "0.44243993119897",
+        "2.5175145255099"
+      ],
+      "name": "NOvA_810km",
+      "rho_gcm3": 2.84
+    },
+    {
+      "E_GeV": 2.5,
+      "L_km": 1285.0,
+      "P_mue_NO_nu": "0.07026004598740268",
+      "P_mumu_NO_nu": "0.005262039840463142",
+      "VCC_eV": "1.0708050111200e-13",
+      "dm21_duality_breaking_mue": "1.706784e-02",
+      "dm21_duality_breaking_mumu": "9.749193e-03",
+      "exact_duality_residual": "1.318e-82",
+      "m2_eff_IO_1e-3_eV2": [
+        "-2.4960840930130",
+        "0.049508104540218",
+        "0.55046849403281"
+      ],
+      "m2_eff_NO_1e-3_eV2": [
+        "0.049484394361539",
+        "0.54525634832309",
+        "2.5211517628754"
+      ],
+      "name": "DUNE_1285km",
+      "rho_gcm3": 2.84
+    },
+    {
+      "E_GeV": 6.5,
+      "L_km": 10000.0,
+      "P_mue_NO_nu": "0.4614578814601562",
+      "P_mumu_NO_nu": "0.1927726137449965",
+      "VCC_eV": "1.6966980810000e-13",
+      "dm21_duality_breaking_mue": "3.169481e-02",
+      "dm21_duality_breaking_mumu": "6.164882e-02",
+      "exact_duality_residual": "3.953e-80",
+      "m2_eff_IO_1e-3_eV2": [
+        "-2.4795003071923",
+        "0.051319136587014",
+        "2.2023786759053"
+      ],
+      "m2_eff_NO_1e-3_eV2": [
+        "0.051297119521070",
+        "1.9910488098458",
+        "2.7438515759332"
+      ],
+      "name": "Mantle_6.5GeV",
+      "rho_gcm3": 4.5
+    },
+    {
+      "E_GeV": 3.0,
+      "L_km": 12742.0,
+      "P_mue_NO_nu": "0.2757123259359570",
+      "P_mumu_NO_nu": "0.1855997831973416",
+      "VCC_eV": "4.0902406730000e-13",
+      "dm21_duality_breaking_mue": "7.349721e-04",
+      "dm21_duality_breaking_mumu": "3.013619e-01",
+      "exact_duality_residual": "1.086e-79",
+      "m2_eff_IO_1e-3_eV2": [
+        "-2.4779850536767",
+        "0.051375609222725",
+        "2.4492438482539"
+      ],
+      "m2_eff_NO_1e-3_eV2": [
+        "0.051353649942028",
+        "2.1221990699483",
+        "2.8610816839097"
+      ],
+      "name": "Core_3.0GeV",
+      "rho_gcm3": 11.5
+    }
+  ],
+  "matter_first_minimum_shifts": [
+    {
+      "NO_minus_IO_mat_nu_1e-6": -118.6765,
+      "case": "T2K_295km_d211",
+      "dm2_eff_mat_NO_anu_1e-3": 2.4464515,
+      "dm2_eff_mat_NO_nu_1e-3": 2.4461686,
+      "dm2_eff_vac_NO_1e-3": 2.4464046,
+      "matter_shift_NO_nu_1e-6": -0.236,
+      "matter_shift_NO_nu_pct": -0.0096,
+      "nu_anu_split_NO_1e-6": -0.2829
+    },
+    {
+      "NO_minus_IO_mat_nu_1e-6": -82.8407,
+      "case": "T2K_295km_d0",
+      "dm2_eff_mat_NO_anu_1e-3": 2.4634554,
+      "dm2_eff_mat_NO_nu_1e-3": 2.464919,
+      "dm2_eff_vac_NO_1e-3": 2.4643025,
+      "matter_shift_NO_nu_1e-6": 0.6165,
+      "matter_shift_NO_nu_pct": 0.025,
+      "nu_anu_split_NO_1e-6": 1.4635
+    },
+    {
+      "NO_minus_IO_mat_nu_1e-6": -117.7903,
+      "case": "NOvA_810km_d211",
+      "dm2_eff_mat_NO_anu_1e-3": 2.4460168,
+      "dm2_eff_mat_NO_nu_1e-3": 2.4450986,
+      "dm2_eff_vac_NO_1e-3": 2.4464046,
+      "matter_shift_NO_nu_1e-6": -1.306,
+      "matter_shift_NO_nu_pct": -0.0534,
+      "nu_anu_split_NO_1e-6": -0.9182
+    },
+    {
+      "NO_minus_IO_mat_nu_1e-6": -82.2229,
+      "case": "NOvA_810km_d0",
+      "dm2_eff_mat_NO_anu_1e-3": 2.4611316,
+      "dm2_eff_mat_NO_nu_1e-3": 2.4654087,
+      "dm2_eff_vac_NO_1e-3": 2.4643025,
+      "matter_shift_NO_nu_1e-6": 1.1062,
+      "matter_shift_NO_nu_pct": 0.0449,
+      "nu_anu_split_NO_1e-6": 4.2771
+    },
+    {
+      "NO_minus_IO_mat_nu_1e-6": -117.0767,
+      "case": "DUNE_1285km_d211",
+      "dm2_eff_mat_NO_anu_1e-3": 2.4451099,
+      "dm2_eff_mat_NO_nu_1e-3": 2.4434666,
+      "dm2_eff_vac_NO_1e-3": 2.4464046,
+      "matter_shift_NO_nu_1e-6": -2.938,
+      "matter_shift_NO_nu_pct": -0.1201,
+      "nu_anu_split_NO_1e-6": -1.6433
+    },
+    {
+      "NO_minus_IO_mat_nu_1e-6": -82.0156,
+      "case": "DUNE_1285km_d0",
+      "dm2_eff_mat_NO_anu_1e-3": 2.458482,
+      "dm2_eff_mat_NO_nu_1e-3": 2.4649659,
+      "dm2_eff_vac_NO_1e-3": 2.4643025,
+      "matter_shift_NO_nu_1e-6": 0.6634,
+      "matter_shift_NO_nu_pct": 0.0269,
+      "nu_anu_split_NO_1e-6": 6.4839
+    }
+  ],
+  "max_a_mumu_O_s13_2_shift_1e-6_eV2": 0.790554,
+  "max_exact_duality_residual": "1.086e-79",
+  "max_physical_dm21_duality_breaking_mue": "3.169481e-02",
+  "max_physical_dm21_duality_breaking_mumu": "3.013619e-01",
+  "max_vieta_invariant_residual": "1.534e-80",
+  "msw_resonances": [
+    {
+      "E_res_12_MeV": "139.60856475024",
+      "E_res_13_GeV": "11.077011885164",
+      "VCC_eV": "1.0708050111200e-13",
+      "Ye": 0.494,
+      "layer": "Crust_2.84",
+      "rho_gcm3": 2.84
+    },
+    {
+      "E_res_12_MeV": "88.108516420150",
+      "E_res_13_GeV": "6.9908252786368",
+      "VCC_eV": "1.6966980810000e-13",
+      "Ye": 0.494,
+      "layer": "Mantle_4.5",
+      "rho_gcm3": 4.5
+    },
+    {
+      "E_res_12_MeV": "36.548839709273",
+      "E_res_13_GeV": "2.8999075563369",
+      "VCC_eV": "4.0902406730000e-13",
+      "Ye": 0.466,
+      "layer": "Core_11.5",
+      "rho_gcm3": 11.5
+    }
+  ],
+  "parke_zf_2404_08733_offset": {
+    "cos2t12_dm21_1e-6_eV2": 29.2299,
+    "cos_delta_amp_1e-6_eV2": 9.8456,
+    "juno_D21_at_4MeV": "1.238656325681047",
+    "juno_effective_dm2_phi_shift_at_4MeV_1e-6_eV2": "10.934825928057",
+    "juno_phase_phi_at_4MeV_rad": "0.3636593181906064",
+    "juno_phase_phi_rad_err": "1.394e-80",
+    "note": "Credits Parke & Zukanovich Funchal, Phys. Rev. D 111, 013008 (2025), arXiv:2404.08733, Eqs. (4)-(9) and Nunokawa-Parke-Zukanovich Funchal, hep-ph/0503283.",
+    "sbl_NO_minus_IO_gap_1e-6_eV2": 58.4598
+  },
+  "precision_dps": 80,
+  "reference_inputs": {
+    "delta_cp_deg": 211.0,
+    "dm2_21_eV2": 7.449e-05,
+    "dm2_31_NO_eV2": 0.002506,
+    "sin2_th12": 0.3038,
+    "sin2_th13": 0.02237,
+    "sin2_th23": 0.48,
+    "source": "arXiv:2612.27390v1 Table 2 (with ATM-tables)"
+  },
+  "sympy_identities": {
+    "a_ee_exact": "c12^2",
+    "a_mumu_s13_0": "s12**2",
+    "a_mumu_s13_1": "-2*c12*c23*s12*s23*cos(dcp)/(s23**2 - 1)",
+    "a_mumu_s13_2": "s23**2*(-c12**2 + s12**2)/(s23**2 - 1)",
+    "a_mumu_s13_2_note": "(c12^2 - s12^2) * tan^2(theta_23) * s13^2 (delta_CP-independent at O(s13^2)!)",
+    "phi_taylor_coeffs": {
+      "D21^1": "0",
+      "D21^2": "0",
+      "D21^3": "4*s12**2*(s12 - 1)*(s12 + 1)*(2*s12**2 - 1)/3",
+      "D21^4": "0",
+      "D21^5": "-4*s12**2*(s12 - 1)*(s12 + 1)*(2*s12**2 - 1)*(12*s12**4 - 12*s12**2 + 1)/15",
+      "D21^6": "0"
+    },
+    "vacuum_pee_identity_diff": "0",
+    "vacuum_phasor_mod2_diff": "0"
+  },
+  "theorem": "T1_exact_3flavor_algebra_matter_eigenvalues_sum_rules"
+}

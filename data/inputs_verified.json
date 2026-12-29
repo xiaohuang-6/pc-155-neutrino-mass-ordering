@@ -1,0 +1,226 @@
+{
+  "_comment": "Compact visually PDF-verified published summary parameters for PC-155. No raw experimental datasets, PDFs, or TeX sources are included.",
+  "constants": {
+    "GF_eV_minus2": "1.1663787e-23",
+    "Ye_mantle": "0.494",
+    "Ye_core": "0.466",
+    "rho_to_VCC_eV_per_gcm3": "7.63247e-14",
+    "eV2_km_per_GeV_factor": "1.266932808",
+    "hbar_c_eV_km": "1.973269804e-10",
+    "R_earth_km": "6371.0",
+    "R_core_km": "3480.0",
+    "rho_mantle_gcm3": "4.5",
+    "rho_core_gcm3": "11.5",
+    "proton_mass_MeV": "938.27208816",
+    "neutron_mass_MeV": "939.56542052",
+    "electron_mass_MeV": "0.51099895069"
+  },
+  "global_fits_dec2026": {
+    "nufit7_ic23": {
+      "source": "arXiv:2612.27390v1 Table 2 (with ATM-IC23)",
+      "dchi2_io_no": 5.0,
+      "NO": {
+        "sin2_th12": [0.3039, 0.0054, 0.0055, 0.2875, 0.3212],
+        "sin2_th23": [0.480, 0.076, 0.015, 0.441, 0.581],
+        "sin2_th13": [0.02240, 0.00052, 0.00057, 0.02069, 0.02400],
+        "delta_cp_deg": [207.0, 24.0, 38.0, 117.0, 406.0],
+        "dm2_21_e5": [7.451, 0.071, 0.069, 7.241, 7.662],
+        "dm2_3l_e3": [2.514, 0.015, 0.015, 2.469, 2.563]
+      },
+      "IO": {
+        "sin2_th12": [0.3034, 0.0057, 0.0054, 0.2872, 0.3208],
+        "sin2_th23": [0.553, 0.013, 0.015, 0.443, 0.587],
+        "sin2_th13": [0.02245, 0.00053, 0.00052, 0.02086, 0.02405],
+        "delta_cp_deg": [287.0, 22.0, 26.0, 209.0, 346.0],
+        "dm2_21_e5": [7.438, 0.072, 0.067, 7.229, 7.653],
+        "dm2_3l_e3": [-2.526, 0.018, 0.017, -2.574, -2.462]
+      }
+    },
+    "nufit7_atm_tbl": {
+      "source": "arXiv:2612.27390v1 Table 2 (with ATM-tables)",
+      "dchi2_io_no": 14.2,
+      "NO": {
+        "sin2_th12": [0.3038, 0.0054, 0.0056, 0.2874, 0.3210],
+        "sin2_th23": [0.480, 0.025, 0.015, 0.442, 0.579],
+        "sin2_th13": [0.02237, 0.00052, 0.00060, 0.02065, 0.02398],
+        "delta_cp_deg": [211.0, 27.0, 39.0, 128.0, 366.0],
+        "dm2_21_e5": [7.449, 0.072, 0.068, 7.239, 7.662],
+        "dm2_3l_e3": [2.506, 0.014, 0.014, 2.462, 2.551]
+      },
+      "IO": {
+        "sin2_th12": [0.3034, 0.0057, 0.0055, 0.2871, 0.3208],
+        "sin2_th23": [0.548, 0.012, 0.016, 0.446, 0.581],
+        "sin2_th13": [0.02244, 0.00053, 0.00052, 0.02086, 0.02405],
+        "delta_cp_deg": [277.0, 21.0, 23.0, 207.0, 335.0],
+        "dm2_21_e5": [7.437, 0.074, 0.067, 7.227, 7.653],
+        "dm2_3l_e3": [-2.505, 0.022, 0.018, -2.555, -2.435]
+      }
+    },
+    "bari_dec2026": {
+      "source": "arXiv:2612.34662v1 Table II (N_sigma^alpha = +3.9)",
+      "n_sigma_alpha": 3.9,
+      "dchi2_io_no_approx": 15.21,
+      "NO": {
+        "sin2_th12": [0.3047, 0.0057, 0.0054, 0.2888, 0.3217],
+        "sin2_th23": [0.4908, 0.0475, 0.0205, 0.4439, 0.5735],
+        "sin2_th13": [0.02218, 0.00055, 0.00056, 0.02049, 0.02384],
+        "delta_cp_pi": [1.186, 0.157, 0.134, 0.790, 1.951],
+        "dm2_21_e5": [7.465, 0.073, 0.079, 7.239, 7.681],
+        "dm2_mid_e3": [2.472, 0.013, 0.013, 2.432, 2.517],
+        "dm2_31_abs_e3": [2.509, 0.014, 0.013, 2.469, 2.555],
+        "dm2_32_abs_e3": [2.435, 0.013, 0.014, 2.394, 2.480]
+      },
+      "IO": {
+        "sin2_th12": [0.3036, 0.0056, 0.0055, 0.2876, 0.3208],
+        "sin2_th23": [0.5446, 0.0146, 0.0258, 0.4408, 0.5819],
+        "sin2_th13": [0.02228, 0.00055, 0.00055, 0.02063, 0.02393],
+        "delta_cp_pi": [1.517, 0.115, 0.118, 1.157, 1.838],
+        "dm2_21_e5": [7.439, 0.077, 0.075, 7.218, 7.662],
+        "dm2_mid_e3": [2.481, 0.016, 0.016, 2.429, 2.529],
+        "dm2_31_abs_e3": [2.444, 0.015, 0.016, 2.392, 2.492],
+        "dm2_32_abs_e3": [2.518, 0.016, 0.016, 2.466, 2.567]
+      }
+    },
+    "valencia_dec2026": {
+      "source": "arXiv:2612.18488v1 Table I (Delta chi^2 = 14.1, nominal 3.8 sigma)",
+      "dchi2_io_no": 14.1,
+      "NO": {
+        "sin2_th12": [0.3033, 0.0057, 0.0056, 0.2866, 0.3208],
+        "sin2_th23": [0.546, 0.017, 0.024, 0.440, 0.587],
+        "sin2_th13": [0.02212, 0.00054, 0.00055, 0.02046, 0.02376],
+        "delta_cp_pi": [1.08, 0.12, 0.11, 0.74, 1.96],
+        "dm2_21_e5": [7.42, 0.07, 0.07, 7.22, 7.63],
+        "dm2_31_abs_e3": [2.506, 0.016, 0.014, 2.461, 2.553]
+      },
+      "IO": {
+        "sin2_th12": [0.3033, 0.0057, 0.0056, 0.2866, 0.3208],
+        "sin2_th23": [0.557, 0.012, 0.017, 0.440, 0.589],
+        "sin2_th13": [0.02231, 0.00048, 0.00060, 0.02063, 0.02388],
+        "delta_cp_pi": [1.54, 0.12, 0.13, 1.17, 1.87],
+        "dm2_21_e5": [7.42, 0.07, 0.07, 7.22, 7.63],
+        "dm2_31_abs_e3": [2.440, 0.017, 0.016, 2.379, 2.484]
+      }
+    },
+    "huang_nath_2022_baseline": {
+      "source": "arXiv:2206.06688v2 reference (NuFIT 5.x-era approximate central inputs)",
+      "note": "Exact NuFIT 5.x comparison values from Table 1 era; used strictly as pre-JUNO benchmark",
+      "NO": {"sin2_th12": 0.304, "sin2_th13": 0.02219, "dm2_21_e5": 7.42, "dm2_31_abs_e3": 2.517},
+      "IO": {"sin2_th12": 0.304, "sin2_th13": 0.02238, "dm2_21_e5": 7.42, "dm2_32_abs_e3": 2.498}
+    }
+  },
+  "juno_207d_2609_37895v2": {
+    "live_days": 207.2,
+    "ibd_candidates": 8294,
+    "avg_baseline_km": 52.5,
+    "sin2_th12": [0.3036, 0.0064],
+    "dm2_21_e5": [7.388, 0.078],
+    "dm2_31_NO_e3": [2.509, 0.027, 0.025],
+    "dm2_31_IO_e3": [-2.482, 0.025, 0.026],
+    "dchi2_io_no_dyb_fig7": 0.05,
+    "dchi2_io_no_dyb_lbl_fig7": 4.86,
+    "p_value_io_1sided": 0.0197,
+    "reported_sigma_1sided": 2.1,
+    "reported_sigma_2sided": 2.3,
+    "bayes_factor_kappa": 10.18,
+    "reported_2ln_kappa": 4.64,
+    "ref_fit_summary": {
+      "chi2_NO": 177.7116392547126,
+      "chi2_IO": 178.04214561742552,
+      "chi2_NO_DYB": 178.04118340144447,
+      "chi2_IO_DYB": 178.0990393888749,
+      "chi2_NO_DYB_LBL": 178.1044276044132,
+      "chi2_IO_DYB_LBL": 182.97708270681892
+    }
+  },
+  "external_splittings_li_liu_table1": {
+    "source": "arXiv:2612.31365v1 Table I (units: 10^-3 eV^2)",
+    "dm2_21_e3": 0.07388,
+    "dm2_21_err_e3": 0.00078,
+    "dm2_21_nufit7_e3": 0.07449,
+    "reported_4exp_xhat": [0.77, 1.03],
+    "reported_7exp_xhat": [1.27, 0.84],
+    "reported_no_juno_xhat": [1.60, 3.33],
+    "reported_2hyp_dm31_NO": [2.503, 0.017, 3.71],
+    "reported_2hyp_dm31_IO": [2.433, 0.017, 11.67],
+    "reported_2hyp_dchi2": 7.96,
+    "reported_2hyp_sigma": 2.9,
+    "experiments": [
+      {"name": "JUNO+DYB", "group": "reactor", "NO": [2.509, 0.027, 0.025], "IO": [2.482, 0.026, 0.025], "eff": 2.496, "sigma": 0.026, "a": 0.82},
+      {"name": "T2K", "group": "accel", "NO": [2.596, 0.069, 0.080], "IO": [2.486, 0.075, 0.083], "eff": 2.541, "sigma": 0.077, "a": 0.27},
+      {"name": "NOvA", "group": "accel", "NO": [2.506, 0.036, 0.034], "IO": [2.404, 0.036, 0.036], "eff": 2.455, "sigma": 0.036, "a": 0.32},
+      {"name": "MINOS+", "group": "accel", "NO": [2.475, 0.080, 0.090], "IO": [2.375, 0.070, 0.080], "eff": 2.425, "sigma": 0.080, "a": 0.33},
+      {"name": "IceCube_DC", "group": "atmos", "NO": [2.474, 0.050, 0.040], "IO": [2.346, 0.049, 0.048], "eff": 2.410, "sigma": 0.047, "a": 0.15},
+      {"name": "KM3NeT_ORCA6", "group": "atmos", "NO": [2.180, 0.250, 0.350], "IO": [2.067, 0.227, 0.352], "eff": 2.123, "sigma": 0.295, "a": 0.25},
+      {"name": "SuperK", "group": "atmos", "NO": [2.475, 0.070, 0.090], "IO": [2.400, 0.060, 0.120], "eff": 2.438, "sigma": 0.085, "a": 0.50}
+    ]
+  },
+  "nufit7_table4_atmos": {
+    "source": "arXiv:2612.27390v1 Table 4",
+    "rows": [
+      {"sample": "IC23", "intrinsic": 1.0, "synergy": 2.0, "total": 3.0, "pg_no": 0.12, "p_no": 0.73, "sig_no": 0.3, "pg_io": 2.29, "p_io": 0.13, "sig_io": 2.0},
+      {"sample": "IC24", "intrinsic": 0.0, "synergy": 6.2, "total": 6.2, "pg_no": 0.5, "p_no": 0.47, "sig_no": 0.7, "pg_io": 6.8, "p_io": 0.009, "sig_io": 2.6},
+      {"sample": "ORCA", "intrinsic": -0.2, "synergy": 4.9, "total": 4.7, "pg_no": 8.3, "p_no": 0.0039, "sig_no": 2.9, "pg_io": 13.3, "p_io": 0.00027, "sig_io": 3.6},
+      {"sample": "SK-atmos", "intrinsic": 5.7, "synergy": 0.9, "total": 6.6, "pg_no": 0.3, "p_no": 0.57, "sig_no": 0.6, "pg_io": 1.4, "p_io": 0.24, "sig_io": 1.2},
+      {"sample": "ATM-tables", "intrinsic": 5.8, "synergy": 10.7, "total": 16.5, "pg_no": 2.7, "p_no": 0.098, "sig_no": 1.7, "pg_io": 13.4, "p_io": 0.00025, "sig_io": 3.7}
+    ],
+    "sk_i_v_dchi2": 5.69,
+    "sk_i_vi_prelim_dchi2": 3.69,
+    "no_atm_dchi2": 2.1,
+    "global_ic23_dchi2": 5.0,
+    "global_atm_tbl_dchi2": 14.2,
+    "reactor_atm_tbl_dchi2": 16.5
+  },
+  "nufit7_table7_pg": {
+    "source": "arXiv:2612.27390v1 Table 7",
+    "rows": [
+      {"analysis": "ATM-IC23 (detailed)", "dof": 29, "chi2_no": 42.4, "p_no": 0.052, "sig_no": 1.9, "chi2_io": 43.7, "p_io": 0.039, "sig_io": 2.1},
+      {"analysis": "ATM-IC23 (summary)", "dof": 11, "chi2_no": 12.7, "p_no": 0.31, "sig_no": 1.0, "chi2_io": 19.5, "p_io": 0.053, "sig_io": 1.9},
+      {"analysis": "ATM-tables (detailed)", "dof": 35, "chi2_no": 53.7, "p_no": 0.023, "sig_no": 2.3, "chi2_io": 59.9, "p_io": 0.0055, "sig_io": 2.8},
+      {"analysis": "ATM-tables (summary)", "dof": 11, "chi2_no": 19.8, "p_no": 0.048, "sig_no": 2.0, "chi2_io": 26.0, "p_io": 0.0065, "sig_io": 2.7}
+    ]
+  },
+  "mass_scale_bounds": {
+    "desi_dr2_2503_14738": {
+      "lcdm_95_eV": 0.0642,
+      "lcdm_union3_95_eV": 0.0649,
+      "w0wacdm_95_eV": 0.163,
+      "abstract_lcdm_eV": 0.064,
+      "abstract_w0wacdm_eV": 0.16
+    },
+    "katrin_2406_13516": {
+      "live_days": 259,
+      "electrons_M": 36.0,
+      "m_nu2_bf_eV2": -0.14,
+      "m_nu2_plus_eV2": 0.13,
+      "m_nu2_minus_eV2": 0.15,
+      "m_beta_90_eV": 0.45
+    },
+    "kamland_zen_800_2406_11438": {
+      "exposure_ton_yr": 2.1,
+      "t_half_90_yr": 3.8e26,
+      "m_bb_low_meV": 28.0,
+      "m_bb_high_meV": 122.0
+    }
+  },
+  "dchi2_cross_fit_summary": [
+    {"fit": "Bari Dec 2026 SolRea (2612.34662v1 Table III)", "dchi2_io_no": 0.0, "signed_nsig": 0.0},
+    {"fit": "Bari Dec 2026 SolRea+JUNO (2612.34662v1 Table III)", "dchi2_io_no": -0.49, "signed_nsig": -0.7},
+    {"fit": "Bari Dec 2026 SolRea+ACdis (2612.34662v1 Table III)", "dchi2_io_no": 1.96, "signed_nsig": 1.4},
+    {"fit": "Bari Dec 2026 SolRea+ACapp+ACdis (2612.34662v1 Table III)", "dchi2_io_no": 1.0, "signed_nsig": 1.0},
+    {"fit": "Bari Dec 2026 ALL-Atmos (2612.34662v1 Table III)", "dchi2_io_no": 4.0, "signed_nsig": 2.0},
+    {"fit": "Bari Dec 2026 ALL-JUNO (2612.34662v1 Table III)", "dchi2_io_no": 7.29, "signed_nsig": 2.7},
+    {"fit": "Bari Dec 2026 ALL-ACapp (2612.34662v1 Table III)", "dchi2_io_no": 16.81, "signed_nsig": 4.1},
+    {"fit": "Bari Dec 2026 ALL (2612.34662v1 Table II/III)", "dchi2_io_no": 15.21, "signed_nsig": 3.9},
+    {"fit": "NuFIT 7.0 no ATM (2612.27390v1 Eq. 5.8)", "dchi2_io_no": 2.1, "signed_nsig": 1.449},
+    {"fit": "NuFIT 7.0 ATM-IC23 (2612.27390v1 Eq. 5.7)", "dchi2_io_no": 5.0, "signed_nsig": 2.236},
+    {"fit": "NuFIT 7.0 ATM-tables (2612.27390v1 Eq. 5.7)", "dchi2_io_no": 14.2, "signed_nsig": 3.768},
+    {"fit": "NuFIT 7.0 R+ATM-tables (2612.27390v1 Eq. 5.6)", "dchi2_io_no": 16.5, "signed_nsig": 4.062},
+    {"fit": "Valencia Dec 2026 (2612.18488v1 Abstract)", "dchi2_io_no": 14.1, "signed_nsig": 3.755},
+    {"fit": "JUNO 207.2d + DYB (2609.37895v2 Fig. 7)", "dchi2_io_no": 0.05, "signed_nsig": 0.224},
+    {"fit": "JUNO 207.2d + DYB + LBL (2609.37895v2 Fig. 7)", "dchi2_io_no": 4.86, "signed_nsig": 2.205},
+    {"fit": "Combined Atm 2610.12208v2 (no JUNO)", "dchi2_io_no": 10.89, "signed_nsig": 3.3},
+    {"fit": "Combined Atm + JUNO (2610.12208v2 Abstract)", "dchi2_io_no": 15.1, "signed_nsig": 3.886},
+    {"fit": "Li-Liu external-only 7-exp (2612.31365v1 Sec. III)", "dchi2_io_no": 7.96, "signed_nsig": 2.821},
+    {"fit": "Machado-Pinheiro J+DB+Acc+IC (2611.13629v1 Table III)", "dchi2_io_no": 5.91, "signed_nsig": 2.431}
+  ]
+}
