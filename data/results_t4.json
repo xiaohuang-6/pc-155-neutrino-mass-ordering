@@ -1,4 +1,18 @@
 {
+  "agostini_2021_prior_result": {
+    "citation": "M. Agostini, G. Benato, J. A. Detwiler, J. Menendez, and F. Vissani, Phys. Rev. C 104, L042501 (2021), arXiv:2107.09104, Eqs. (2)-(3)",
+    "doi": "10.1103/PhysRevC.104.L042501",
+    "formula": "m_3 = |U_e3|^2 / (|U_e1|^2/m_1 - |U_e2|^2/m_2) approx 3 meV",
+    "nufit_2021_mbb_min_IO_meV": [
+      18.6,
+      1.2
+    ],
+    "pdg_2021_mbb_min_IO_meV": [
+      18.4,
+      1.3
+    ],
+    "status_note": "Values below update the known Agostini et al. (2021) minimum with newer Dec 2026 global-fit inputs; not claimed as a new theorem."
+  },
   "desi_dr2_2503_14738_tension": {
     "Sigma_min_IO_eV": 0.099351394882819,
     "Sigma_min_NO_eV": 0.058690722990064996,
@@ -158,12 +172,14 @@
         ]
       },
       "io_finite_m3_minimum": {
+        "agostini_2021_fixed_point_residual_eV": "1.507e-81",
         "dip_meV": "0.031612893037150",
         "fp_at_m3_0": "-0.022280000000000",
         "fpp_at_m3_star_eV_inv": "7.81821197680",
         "m3_star_meV": "2.840173771701992",
         "mbb_IO_min_at_m3_0_meV": "18.76447805349886",
-        "mbb_IO_min_at_m3_star_meV": "18.73286516046171"
+        "mbb_IO_min_at_m3_star_meV": "18.73286516046171",
+        "prior_result_citation": "Agostini, Benato, Detwiler, Menendez, and Vissani, Phys. Rev. C 104, L042501 (2021), arXiv:2107.09104, Eq. (2)"
       },
       "m_bb_IO_max_at_0_meV": "48.557033417830",
       "m_bb_NO_at_0_meV": [
@@ -190,12 +206,14 @@
       "Sigma_min_IO_meV": "99.212099345707",
       "Sigma_min_NO_meV": "58.783654165387",
       "io_finite_m3_minimum": {
+        "agostini_2021_fixed_point_residual_eV": "2.767e-81",
         "dip_meV": "0.031830395880919",
         "fp_at_m3_0": "-0.022380000000000",
         "fpp_at_m3_star_eV_inv": "7.83420706502",
         "m3_star_meV": "2.846968722836862",
         "mbb_IO_min_at_m3_0_meV": "18.64480217544066",
-        "mbb_IO_min_at_m3_star_meV": "18.61297177955974"
+        "mbb_IO_min_at_m3_star_meV": "18.61297177955974",
+        "prior_result_citation": "Agostini, Benato, Detwiler, Menendez, and Vissani, Phys. Rev. C 104, L042501 (2021), arXiv:2107.09104, Eq. (2)"
       },
       "m_bb_IO_max_at_0_meV": "48.352559937717",
       "m_bb_NO_at_0_meV": [
@@ -258,12 +276,14 @@
         ]
       },
       "io_finite_m3_minimum": {
+        "agostini_2021_fixed_point_residual_eV": "3.319e-81",
         "dip_meV": "0.031952522632233",
         "fp_at_m3_0": "-0.022440000000000",
         "fpp_at_m3_star_eV_inv": "7.84618677569",
         "m3_star_meV": "2.850249008233482",
         "mbb_IO_min_at_m3_0_meV": "18.72829649316770",
-        "mbb_IO_min_at_m3_star_meV": "18.69634397053546"
+        "mbb_IO_min_at_m3_star_meV": "18.69634397053546",
+        "prior_result_citation": "Agostini, Benato, Detwiler, Menendez, and Vissani, Phys. Rev. C 104, L042501 (2021), arXiv:2107.09104, Eq. (2)"
       },
       "m_bb_IO_max_at_0_meV": "48.417111248794",
       "m_bb_NO_at_0_meV": [
@@ -326,12 +346,14 @@
         ]
       },
       "io_finite_m3_minimum": {
+        "agostini_2021_fixed_point_residual_eV": "2.714e-81",
         "dip_meV": "0.032122172611876",
         "fp_at_m3_0": "-0.022450000000000",
         "fpp_at_m3_star_eV_inv": "7.81167468690",
         "m3_star_meV": "2.864108160766710",
         "mbb_IO_min_at_m3_0_meV": "18.81066082631288",
-        "mbb_IO_min_at_m3_star_meV": "18.77853865370100"
+        "mbb_IO_min_at_m3_star_meV": "18.77853865370100",
+        "prior_result_citation": "Agostini, Benato, Detwiler, Menendez, and Vissani, Phys. Rev. C 104, L042501 (2021), arXiv:2107.09104, Eq. (2)"
       },
       "m_bb_IO_max_at_0_meV": "48.623355018513",
       "m_bb_NO_at_0_meV": [
@@ -394,12 +416,14 @@
         ]
       },
       "io_finite_m3_minimum": {
+        "agostini_2021_fixed_point_residual_eV": "6.959e-82",
         "dip_meV": "0.031626016471403",
         "fp_at_m3_0": "-0.022310000000000",
         "fpp_at_m3_star_eV_inv": "7.83603738421",
         "m3_star_meV": "2.837531368615469",
         "mbb_IO_min_at_m3_0_meV": "18.77793817169470",
-        "mbb_IO_min_at_m3_star_meV": "18.74631215522330"
+        "mbb_IO_min_at_m3_star_meV": "18.74631215522330",
+        "prior_result_citation": "Agostini, Benato, Detwiler, Menendez, and Vissani, Phys. Rev. C 104, L042501 (2021), arXiv:2107.09104, Eq. (2)"
       },
       "m_bb_IO_max_at_0_meV": "48.515372103206",
       "m_bb_NO_at_0_meV": [
@@ -433,5 +457,5 @@
   },
   "precision_dps": 80,
   "sympy_df_io_dm3_at_0": "-s13s",
-  "theorem": "T4_absolute_mass_scale_floors_finite_m3_dip_and_desi_dr2_tension"
+  "theorem": "T4_absolute_mass_scale_floors_agostini_2021_update_and_desi_dr2_tension"
 }

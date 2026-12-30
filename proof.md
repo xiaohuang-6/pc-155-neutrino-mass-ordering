@@ -4,7 +4,7 @@
 
 Problem **PC-155** (`PC-000155`) asks for the sign of $\Delta m^2_{31} = m_3^2 - m_1^2$ (normal ordering NO: $\Delta m^2_{31} > 0$; inverted ordering IO: $\Delta m^2_{31} < 0$). That discrete physical sign remains **open** and requires further experimental data: three independent December 2026 global analyses (`arXiv:2612.18488v1`, `arXiv:2612.27390v1`, `arXiv:2612.34662v1`) yield $\Delta\chi^2_{\mathrm{IO}-\mathrm{NO}} \in [5.0,\,15.21]$ depending critically on which atmospheric neutrino datasets are included, while internal tensions above $2.8\sigma$ persist (notably KM3NeT/ORCA versus reactors in NuFIT 7.0 Table 4, $\chi^2_{\mathrm{PG}}(\mathrm{NO}) = 8.3$).
 
-This submission establishes **five certified mathematical and numerical theorems** using `SymPy 1.14.0`, `python-flint 0.9.0` (80-dps Arb), `mpmath 1.4.1`, an independent zero-dependency ISO C++17 (`-std=c++17 -O2 -Wall -Wextra -Werror`) cross-check, and a **15-check dynamic primary-source printed-PDF audit** spanning 29 arXiv-verified papers (including all three problem-card sources: `hep-ph/0112074v2`, `2206.06688v2`, and `2609.37895v2`). It does **not** repeat the NuFIT 7.0 `R+Accel-DIS` intercept recalibration in open submission `#11418`, does **not** introduce hand-entered global $T_0$ assumptions, and does **not** extrapolate JUNO's 207.2-day systematic covariance matrix as a fixed fraction over future decades.
+This submission establishes **certified analytical and numerical results across five modules** (`SymPy 1.14.0`, `python-flint 0.9.0` 80-dps Arb, `mpmath 1.4.1`), an independent zero-dependency ISO C++17 (`-std=c++17 -O2 -Wall -Wextra -Werror`) cross-check, and a **15-check dynamic primary-source printed-PDF audit** spanning 30 arXiv-verified papers (including all three problem-card sources: `hep-ph/0112074v2`, `2206.06688v2`, and `2609.37895v2`, plus Agostini et al. 2021 `2107.09104`). It does **not** repeat the NuFIT 7.0 `R+Accel-DIS` intercept recalibration in open submission `#11418`, does **not** introduce hand-entered global $T_0$ assumptions, and does **not** extrapolate JUNO's 207.2-day systematic covariance matrix as a fixed fraction over future decades.
 
 ---
 
@@ -52,40 +52,45 @@ Using Cardano's trigonometric cubic formula on the 3-flavor constant-matter Hami
 
 **Implementation:** `scripts/prove_theorem_2.py`, `data/results_t2.json`.
 
-We analyze the 7-experiment effective splitting dataset from Li & Liu (`arXiv:2612.31365v1`, 21 Dec 2026, Table I) under the linear model $|\Delta m^2_{\mathrm{eff},i}| = y - (1-a_i)\Delta m^2_{21} x$, where $y = |\Delta m^2_{31}|$ and $x = (|\Delta m^2_{31}| - |\Delta m^2_{32}|)/\Delta m^2_{21}$ ($x=+1$ NO, $x=-1$ IO). Exact 80-dps weighted least squares satisfies $\Delta\chi^2_{\mathrm{IO}-\mathrm{NO}} = 4\hat{x}/\sigma_x^2$ (residual `< 1e-70`).
+We analyze the 7-experiment effective splitting dataset from Li & Liu (`arXiv:2612.31365v1`, 21 Dec 2026, Table I) using **exact Eq. (3)** directly from the published NO and IO columns:
 
-| Configuration | $\Delta m^2_{21}$ [$10^{-5}\,\mathrm{eV}^2$] | $\hat{x} \pm \sigma_x$ | $\Delta\chi^2_{\mathrm{IO}-\mathrm{NO}}$ | $\sqrt{\Delta\chi^2}$ |
+$$|\Delta m^2_{\mathrm{eff},i}| = \frac{|\Delta m^2_{31}|_{i,\mathrm{NO}} + |\Delta m^2_{31}|_{i,\mathrm{IO}}}{2}, \qquad c_{x,i} \equiv -(1 - a_i)\Delta m^2_{21} = -\frac{|\Delta m^2_{31}|_{i,\mathrm{NO}} - |\Delta m^2_{31}|_{i,\mathrm{IO}}}{2},$$
+
+under the linear model $|\Delta m^2_{\mathrm{eff},i}| = y + c_{x,i} x$, where $y = |\Delta m^2_{31}|$ and $x = (|\Delta m^2_{31}| - |\Delta m^2_{32}|)/\Delta m^2_{21}$ ($x=+1$ NO, $x=-1$ IO). By Eq. (3), **$\Delta m^2_{21}$ cancels identically** (verified to `0.000e+00` across $\Delta m^2_{21} \in \{7.388, 7.449, 7.500, 7.600\}\times 10^{-5}\,\mathrm{eV}^2$ in 80-dps Arb), and the constrained fits at $x=\pm 1$ match the direct NO- and IO-column weighted means identically (residual `< 1e-70`). Exact 80-dps WLS satisfies $\Delta\chi^2_{\mathrm{IO}-\mathrm{NO}} = 4\hat{x}/\sigma_x^2$ (residual `< 1e-70`).
+
+| Configuration (parameterization) | $\Delta m^2_{21}$ [$10^{-5}\,\mathrm{eV}^2$] | $\hat{x} \pm \sigma_x$ | $\Delta\chi^2_{\mathrm{IO}-\mathrm{NO}}$ | $\sqrt{\Delta\chi^2}$ |
 |---|---:|---:|---:|---:|
-| 4-exp (JUNO+DYB + accel) | 7.388 (JUNO) | $+0.795 \pm 1.064$ | 2.809 | 1.676 |
-| 4-exp (JUNO+DYB + accel) | 7.600 (PDG) | $+0.773 \pm 1.034$ | 2.890 | 1.700 |
-| 7-exp (+IC_DC, ORCA6, SK) | 7.388 (JUNO) | $+1.310 \pm 0.869$ | **6.934** | **2.633** |
-| 7-exp (+IC_DC, ORCA6, SK) | 7.449 (NuFIT 7.0) | $+1.299 \pm 0.862$ | 6.991 | 2.644 |
-| 7-exp (+IC_DC, ORCA6, SK) | 7.600 (PDG) | **$+1.273 \pm 0.845$** | 7.133 | 2.671 |
-| 7-exp asymmetric split-normal (NO/IO cols) | published | — | **7.934** | 2.817 |
-| 7-exp Student-$t$ ($\nu=4$) robust | 7.388 (JUNO) | — | 6.165 | 2.483 |
-| 6-exp (no JUNO) | 7.388 (JUNO) | $+1.651 \pm 3.388$ | 0.575 | 0.758 |
+| **4-exp (JUNO+DYB + accel), exact Eq. (3)** | **independent** | **$+0.765 \pm 1.048$** | **2.785** | **1.669** |
+| **7-exp (+IC_DC, ORCA6, SK), exact Eq. (3)** | **independent** | **$+1.274 \pm 0.854$** | **6.987** | **2.643** |
+| **6-exp (no JUNO), exact Eq. (3)** | **independent** | **$+1.567 \pm 3.288$** | **0.580** | **0.761** |
+| 7-exp, exact $(NO-IO)/2$ + printed `eff` col | independent | $+1.286 \pm 0.854$ | 7.050 | 2.655 |
+| 7-exp, asymmetric split-normal (NO/IO cols) | independent | — | **7.934** | 2.817 |
+| 7-exp, Student-$t$ ($\nu=4$) robust, exact Eq. (3) | independent | — | 6.209 | 2.492 |
+| *Diagnostic:* 7-exp, rounded 2-dec $a_i$ (rounding effect) | 7.388 (JUNO) | $+1.310 \pm 0.869$ | 6.934 | 2.633 |
+| *Diagnostic:* 7-exp, rounded 2-dec $a_i$ (rounding effect) | 7.449 (NuFIT 7.0) | $+1.299 \pm 0.862$ | 6.991 | 2.644 |
+| *Diagnostic:* 7-exp, rounded 2-dec $a_i$ (rounding effect) | 7.600 (PDG) | $+1.273 \pm 0.845$ | 7.133 | 2.671 |
 
-Notice this reconciles Li & Liu (`2612.31365v1`): PDG's $\Delta m^2_{21}=7.60\times 10^{-5}\,\mathrm{eV}^2$ reproduces their printed $\hat{x}=1.27\pm 0.84$, while asymmetric error tails account for $\approx 1.00\,\chi^2$ unit between symmetrized WLS (`6.934`) and their reported `7.96` (`7.934` in our split-normal fit). The free-fit PDG scale factor is $S = \sqrt{\chi^2_{\min}/5} = 0.8025$.
+The exact Eq. (3) fit gives $z_{\mathrm{NO}} = 0.321\sigma$ (matching Li & Liu's printed `0.32σ`) and $z_{\mathrm{IO}} = 2.663\sigma$ (vs `2.69σ`), with NO/IO column fits `y_NO = 2.50356 ± 0.01774` ($\chi^2 = 3.3285$) and `y_IO = 2.43358 ± 0.01774` ($\chi^2 = 10.3155$), and free-fit PDG scale factor $S = \sqrt{\chi^2_{\min}/5} = 0.8032$. Asymmetric NO/IO split-normal errors yield `y_NO = 2.5030` ($\chi^2 = 3.7050$), `y_IO = 2.4328` ($\chi^2 = 11.6392$), and $\Delta\chi^2 = 7.9343$, explaining the $\approx 0.95\,\chi^2$-unit gap between exact Eq. (3) symmetrized WLS (`6.987`) and Li & Liu's printed `7.96` (`3.71` / `11.67`). Any apparent $\Delta m^2_{21}$ variation seen when plugging in the two-decimal printed $a_i$ column is purely a **rounding effect** (all seven printed $a_i$ entries round from Eq. (3) at $\Delta m^2_{21}=7.50\times 10^{-5}\,\mathrm{eV}^2$, while evaluating rounded $a_i$ at $7.60\times 10^{-5}\,\mathrm{eV}^2$ happens to reproduce their rounded `1.27 ± 0.84`). The 3-decimal rounding of the printed $|\Delta m^2_{\mathrm{eff},i}|$ column shifts $\Delta\chi^2$ by `+0.063` (`6.987 → 7.050`).
 
 ### Exact Sherman–Morrison $\nu_\mu$ Energy-Scale Breakdown Theorem
 
-Under a single multiplicative energy-scale bias $y_k \to (1 + \varepsilon_k) y_k$, exact linearity gives
+Under a single multiplicative shift $|\Delta m^2_{\mathrm{eff},k}| \to (1 + \varepsilon_k) |\Delta m^2_{\mathrm{eff},k}|$ at fixed slope $c_{x,k} = -(NO_k - IO_k)/2$, exact linearity gives
 
 $$\Delta\chi^2(\varepsilon_k) = \Delta\chi^2_0 + S_k \varepsilon_k, \qquad S_k = 4\bigl(c_{x,k} - \bar{c}_x\bigr) w_k y_k,$$
 
-with zero determinant inversion error (verified against full 80-dps refits to $\le 6.16\times 10^{-75}$):
+with zero determinant inversion error (verified against full 80-dps refits to `< 1e-74`):
 
 | Experiment $k$ | Weight | $S_k$ per $+1\%$ bias | $\varepsilon_k$ to $\Delta\chi^2=4$ ($2\sigma$) | $\varepsilon_k$ to flip ($\Delta\chi^2=0$) | Leave-one-out $\Delta\chi^2$ |
 |---|---:|---:|---:|---:|---:|
-| JUNO+DYB | 46.54% | $+3.122$ | **`-0.940%`** | **`-2.221%`** | 0.575 (`-6.358`) |
-| IceCube_DC | 14.24% | $-1.238$ | **`+2.370%`** | **`+5.602%`** | 3.411 (`-3.523`) |
-| NOvA | 24.28% | $-1.198$ | **`+2.450%`** | **`+5.790%`** | 6.043 (`-0.890`) |
-| T2K | 5.31% | $-0.334$ | $+8.777\%$ | $+20.743\%$ | 7.936 (`+1.003`) |
-| MINOS+ | 4.92% | $-0.228$ | $+12.848\%$ | $+30.366\%$ | 6.500 (`-0.434`) |
-| SuperK | 4.36% | $-0.034$ | $+86.729\%$ | $+204.982\%$ | 6.889 (`-0.045`) |
-| KM3NeT_ORCA6 | 0.36% | $-0.020$ | $+143.324\%$ | $+338.745\%$ | 6.599 (`-0.335`) |
+| JUNO+DYB | 46.54% | $+3.174$ | **`-0.941%`** | **`-2.201%`** | 0.580 (`-6.407`) |
+| IceCube_DC | 14.24% | $-1.266$ | **`+2.360%`** | **`+5.520%`** | 3.400 (`-3.587`) |
+| NOvA | 24.28% | $-1.213$ | **`+2.463%`** | **`+5.761%`** | 6.102 (`-0.885`) |
+| T2K | 5.31% | $-0.343$ | $+8.709\%$ | $+20.372\%$ | 8.019 (`+1.032`) |
+| MINOS+ | 4.92% | $-0.227$ | $+13.133\%$ | $+30.720\%$ | 6.557 (`-0.430`) |
+| SuperK | 4.36% | $-0.034$ | $+88.305\%$ | $+206.558\%$ | 6.942 (`-0.045`) |
+| KM3NeT_ORCA6 | 0.36% | $-0.021$ | $+142.295\%$ | $+332.850\%$ | 6.645 (`-0.342`) |
 
-Adding a common correlated energy-scale uncertainty $\sigma_E$ across all six $\nu_\mu$ experiments reduces external-only $\Delta\chi^2$ from `6.934` ($\sigma_E=0$) to `6.286` (`0.5%`), `4.968` (`1.0%`), `3.778` (`1.5%`), `2.930` (`2.0%`), and `1.978` (`3.0%`).
+Adding a common correlated energy-scale uncertainty $\sigma_E$ across all six $\nu_\mu$ experiments reduces external-only $\Delta\chi^2$ from `6.987` ($\sigma_E=0$) to `6.335` (`0.5%`), `5.007` (`1.0%`), `3.808` (`1.5%`), `2.954` (`2.0%`), and `1.995` (`3.0%`).
 
 Across the three December 2026 full global fits, $\Delta\chi^2_{\mathrm{IO}-\mathrm{NO}}$ spans `10.21` units from NuFIT 7.0 `ATM-IC23` (`5.0`) through Valencia (`14.1`), NuFIT 7.0 `ATM-tables` (`14.2`), and Bari (`3.9σ`, $\approx 15.21$).
 
@@ -118,21 +123,26 @@ Achieving a median $3\sigma$ ($5\sigma$) rejection requires $T_0 = 9.0$ ($25.0$)
 
 ---
 
-## Theorem 4 — Absolute Mass-Scale Floors, Finite-$m_3^*$ IO Minimum, and DESI DR2 Tension
+## Module 4 (Theorem 4) — Absolute Mass-Scale Floors, Updated Agostini et al. (2021) IO $m_{\beta\beta}$ Minimum, and DESI DR2 Tension
 
 **Implementation:** `scripts/prove_theorem_4.py`, `data/results_t4.json`.
 
-All values are certified in 80-dps `python-flint` Arb.
+All values are evaluated in 80-dps `python-flint` Arb. The inverted-ordering $m_{\beta\beta}$ minimum at finite $m_3$ is **not** claimed as a new theorem: it was already derived by M. Agostini, G. Benato, J. A. Detwiler, J. Menéndez, and F. Vissani, *Phys. Rev. C* **104**, L042501 (2021) (`arXiv:2107.09104`, Eqs. 2–3, DOI `10.1103/PhysRevC.104.L042501`), who give
 
-| Fit | $\Sigma_{\min}^{\mathrm{NO}}$ [meV] | $\Sigma_{\min}^{\mathrm{IO}}$ [meV] | $m_{\beta\beta}^{\min,\mathrm{IO}}(0)$ [meV] | True $m_3^*$ [meV] | $m_{\beta\beta}^{\min,\mathrm{IO}}(m_3^*)$ [meV] | Dip [meV] | $m_0^{\mathrm{sep}}$ [meV] |
+$$(m_{\beta\beta}^{\min})_{\mathrm{IO}} = |U_{e1}^2|\,m_1 - |U_{e2}^2|\,m_2 - |U_{e3}^2|\,m_3, \qquad m_3^* = \frac{|U_{e3}^2|}{|U_{e1}^2|/m_1 - |U_{e2}^2|/m_2} \approx 3\,\mathrm{meV},$$
+
+obtaining $18.4 \pm 1.3\,\mathrm{meV}$ (PDG 2021) and $18.6 \pm 1.2\,\mathrm{meV}$ (NuFIT 2021). The table below **updates that known minimum** (and the associated absolute mass-scale floors and ordering-separation threshold) with December 2026 global-fit inputs; in every case our 80-dps root satisfies the Agostini et al. (2021) fixed-point equation to `< 1e-70` eV.
+
+| Fit | $\Sigma_{\min}^{\mathrm{NO}}$ [meV] | $\Sigma_{\min}^{\mathrm{IO}}$ [meV] | $m_{\beta\beta}^{\min,\mathrm{IO}}(0)$ [meV] | Updated $m_3^*$ [meV] | Updated $m_{\beta\beta}^{\min,\mathrm{IO}}(m_3^*)$ [meV] | Dip vs $m_3=0$ [meV] | $m_0^{\mathrm{sep}}$ [meV] |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| Agostini et al. 2021 (PDG / NuFIT) | — | — | — | $\approx 3$ | $18.4\pm 1.3$ / $18.6\pm 1.2$ | — | — |
 | Huang–Nath 2022 baseline | 58.784 | 99.212 | 18.6448 | 2.847 | 18.6130 | 0.0318 | 18.142 |
 | NuFIT 7.0 ATM-IC23 | 58.772 | 99.773 | 18.8107 | 2.864 | 18.7785 | 0.0321 | 18.253 |
 | NuFIT 7.0 ATM-tables | **58.691** | **99.351** | 18.7283 | **2.850** | **18.6963** | **0.0320** | 18.179 |
 | Bari Dec 2026 | 58.730 | 99.620 | 18.7645 | 2.840 | 18.7329 | 0.0316 | 18.138 |
 | Valencia Dec 2026 | 58.674 | 99.538 | 18.7779 | 2.838 | 18.7463 | 0.0316 | 18.308 |
 
-**Exact finite-$m_3^*$ IO global-minimum proof:** Writing $m_{\beta\beta}^{\min,\mathrm{IO}}(m_3) = c_{13}^2(c_{12}^2 m_1 - s_{12}^2 m_2) - s_{13}^2 m_3$, SymPy proves $\left.\frac{dm_{\beta\beta}^{\min,\mathrm{IO}}}{dm_3}\right|_{m_3=0} = -s_{13}^2 < 0$ identically. Thus the true global minimum lies strictly above $m_3 = 0$, at the unique stationary root $c_{13}^2 m_3^*(c_{12}^2/m_1 - s_{12}^2/m_2) = s_{13}^2$ (`f''(m_3^*) > 0`), dipping $0.0316\text{–}0.0321\,\mathrm{meV}$ below the commonly cited $m_3=0$ floor.
+Checking the derivative at $m_3 = 0$ confirms $\left.\frac{dm_{\beta\beta}^{\min,\mathrm{IO}}}{dm_3}\right|_{m_3=0} = -s_{13}^2 < 0$ (SymPy) and $f''(m_3^*) > 0$, reproducing the known finite-$m_3^*$ dip of $0.0316\text{–}0.0321\,\mathrm{meV}$ below the $m_3=0$ approximation.
 
 **Experimental benchmarks:**
 - **DESI DR2 (`arXiv:2503.14738` Table VII):** Flat $\Lambda$CDM $\sum m_\nu < 0.0642\,\mathrm{eV}$ (95% CL) lies $35.2\,\mathrm{meV}$ below the IO floor. Under a flat-prior truncated normal ($\Sigma \ge 0$), scanning $\hat\Sigma \in [-0.06, +0.04]\,\mathrm{eV}$ gives $\Delta\chi^2_{\mathrm{IO}-\mathrm{NO}} \in [4.74,\,14.69]$ and tail Bayes factor $13.7\text{–}3774$ (`5.99`, `BF = 30.2` at $\hat\Sigma = 0$, $\sigma_\Sigma = 0.0328\,\mathrm{eV}$). Extending to $w_0w_a$CDM ($<0.163\,\mathrm{eV}$) collapses this to $\Delta\chi^2 \in [0.68,\,1.10]$ (`BF = 2.04–2.09`).
@@ -153,4 +163,4 @@ All values are certified in 80-dps `python-flint` Arb.
 
 ## Dynamic Primary-Source Printed-PDF Audit
 
-`scripts/audit_literature.py` (`data/audit_report.json`) executes **15 programmatic calculation checks** (zero hardcoded `verified`/`confirmed`/`flagged` booleans; **8 dynamically flagged**) plus **16 manually read primary references** (29 verified arXiv papers total). Key flags: `AUD-01` (card `2026-11-29` predates 5 Dec 2026 papers by 22 days), `AUD-03` (JUNO $\Delta\chi^2=4.86$ vs $2\ln\kappa=4.641$), `AUD-06` (NuFIT 7.0 Table 4 non-additivity `-1.0`), `AUD-07` (ORCA $\chi^2_{\mathrm{PG}}(\mathrm{NO})=8.3$, `2.88σ` tension even under NO), `AUD-10` (`10.21` spread between Bari `3.9σ` and NuFIT 7.0 `IC23` `5.0`), `AUD-11` (Li–Liu $\sqrt{7.96}=2.821\sigma$ vs printed `2.9σ`), `AUD-14` (DESI DR2 $\Lambda$CDM `0.0642 eV` vs IO floor `0.0994 eV`), and `AUD-15` (symmetrized WLS `6.934` vs split-normal `7.934`).
+`scripts/audit_literature.py` (`data/audit_report.json`) executes **15 programmatic calculation checks** (zero hardcoded `verified`/`confirmed`/`flagged` booleans; **8 dynamically flagged**) plus **17 manually read primary references** (30 verified arXiv papers total, including Agostini et al. 2021 `2107.09104` / *Phys. Rev. C* **104**, L042501). Key flags: `AUD-01` (card `2026-11-29` predates 5 Dec 2026 papers by 22 days), `AUD-03` (JUNO $\Delta\chi^2=4.86$ vs $2\ln\kappa=4.641$), `AUD-06` (NuFIT 7.0 Table 4 non-additivity `-1.0`), `AUD-07` (ORCA $\chi^2_{\mathrm{PG}}(\mathrm{NO})=8.3$, `2.88σ` tension even under NO), `AUD-10` (`10.21` spread between Bari `3.9σ` and NuFIT 7.0 `IC23` `5.0`), `AUD-11` (Li–Liu $\sqrt{7.96}=2.821\sigma$ vs printed `2.9σ`), `AUD-14` (DESI DR2 $\Lambda$CDM `0.0642 eV` vs IO floor `0.0994 eV`), and `AUD-15` (exact Eq. (3) symmetrized WLS `6.987` vs split-normal `7.934`; rounded two-decimal $a_i$ introduces spurious $\Delta m^2_{21}$ dependence).

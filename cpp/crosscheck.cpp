@@ -118,9 +118,9 @@ double phi_cdf(double z) { return 0.5 * std::erfc(-z / std::sqrt(2.0)); }
 double phi_pdf(double z) { return std::exp(-0.5 * z * z) / std::sqrt(2.0 * kPi); }
 
 struct ExpRow {
-    double eff;
+    double no;
+    double io;
     double sig;
-    double a;
 };
 
 }  // namespace
@@ -157,30 +157,31 @@ int main() {
     const Mat3 S2 = prop_cardano(H_dual, 1285.0);
     const double dual_err = std::abs(std::norm(S1[0][1]) - std::norm(S2[0][1]));
 
-    // --- T2: 7-experiment external WLS + Sherman-Morrison breakdown ---
-    const double dm21_j = 0.07388;
+    // --- T2: 7-experiment external WLS (exact Eq. 3 from Li & Liu Table I NO/IO cols) + Sherman-Morrison ---
     const std::vector<ExpRow> exps{
-        {2.496, 0.026, 0.82}, {2.541, 0.077, 0.27}, {2.455, 0.036, 0.32}, {2.425, 0.080, 0.33},
-        {2.410, 0.047, 0.15}, {2.123, 0.295, 0.25}, {2.438, 0.085, 0.50},
+        {2.509, 2.482, 0.026}, {2.596, 2.486, 0.077}, {2.506, 2.404, 0.036}, {2.475, 2.375, 0.080},
+        {2.474, 2.346, 0.047}, {2.180, 2.067, 0.295}, {2.475, 2.400, 0.085},
     };
     double A00 = 0.0, A01 = 0.0, A11 = 0.0, b0 = 0.0, b1 = 0.0;
     for (const auto& e : exps) {
         const double w = 1.0 / (e.sig * e.sig);
-        const double cx = -(1.0 - e.a) * dm21_j;
+        const double eff = 0.5 * (e.no + e.io);
+        const double cx = -0.5 * (e.no - e.io);
         A00 += w * cx * cx;
         A01 += w * cx;
         A11 += w;
-        b0 += w * cx * e.eff;
-        b1 += w * e.eff;
+        b0 += w * cx * eff;
+        b1 += w * eff;
     }
     const double det = A00 * A11 - A01 * A01;
     const double x_hat = (A11 * b0 - A01 * b1) / det;
     const double sig_x = std::sqrt(A11 / det);
     const double dchi2_7 = 4.0 * x_hat / (sig_x * sig_x);
     // Sherman-Morrison NOvA flip bias
-    const double cx_nova = -(1.0 - exps[2].a) * dm21_j;
+    const double eff_nova = 0.5 * (exps[2].no + exps[2].io);
+    const double cx_nova = -0.5 * (exps[2].no - exps[2].io);
     const double w_nova = 1.0 / (exps[2].sig * exps[2].sig);
-    const double S_nova = 4.0 * (cx_nova - A01 / A11) * w_nova * exps[2].eff;
+    const double S_nova = 4.0 * (cx_nova - A01 / A11) * w_nova * eff_nova;
     const double eps_nova_flip_pct = (-dchi2_7 / S_nova) * 100.0;
 
     // --- T3: Arcsine-Gaussian 256-node Gauss-Chebyshev quadrature ---

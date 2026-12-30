@@ -1,4 +1,4 @@
-"""32 adversarial tamper tests for PC-155 (math, physics, C++17, audit, manifest, optimize-refusal)."""
+"""34 adversarial tamper tests for PC-155 (math, physics, C++17, audit, manifest, optimize-refusal)."""
 
 import ast
 import json
@@ -137,6 +137,22 @@ def main() -> None:
         target.write_text(txt.replace("80", "81", 1), encoding="utf-8")
         rm = subprocess.run([sys.executable, str(tmp_repo / "scripts" / "build_manifest.py"), "check"], capture_output=True, text=True)
         must_fail("T32_manifest_sha256_tamper_rejected", rm.returncode != 0, results)
+
+    # 33: Theorem 2 exact Eq. (3) dm2_21-independence & direct NO/IO column agreement
+    must_fail(
+        "T33_t2_exact_eq3_dm21_independent",
+        float(t2["dm21_independence_check"]["max_abs_dchi2_variation"]) < 1e-75
+        and float(f7["direct_NO_IO_col_residual"]) < 1e-70,
+        results,
+    )
+
+    # 34: Theorem 4 Agostini et al. (2021, PRC 104, L042501, Eq. 2) fixed-point identity
+    must_fail(
+        "T34_t4_agostini_2021_formula_exact",
+        float(dip["agostini_2021_fixed_point_residual_eV"]) < 1e-70
+        and "L042501" in t4["agostini_2021_prior_result"]["citation"],
+        results,
+    )
 
     passed = sum(1 for _, ok in results if ok)
     total = len(results)

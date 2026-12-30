@@ -189,19 +189,21 @@ def main() -> None:
         "Flat-LCDM bound sits strictly below the IO floor (and close to NO floor 0.059 eV); dynamical dark energy w0waCDM relaxes the bound to < 0.163 eV, removing the tension.",
     ))
 
-    # AUD-15: Li & Liu (2612.31365v1) asymmetric vs symmetrized Table I Delta chi^2
+    # AUD-15: Li & Liu (2612.31365v1) asymmetric vs exact Eq. (3) symmetrized Table I Delta chi^2
     split_dc = t2["asymmetric_split_normal_NO_IO_fit"]["dchi2_IO_NO_split"]
-    sym_dc_j = t2["fit_7exp_JUNO_accel_atmos"]["dchi2_IO_NO"]
+    sym_dc_eq3 = t2["fit_7exp_JUNO_accel_atmos"]["dchi2_IO_NO"]
+    r_ai_pdg = t2["rounded_ai_comparison"]["fit_7exp_rounded_ai_pdg2026_dm21"]
     checks.append(run_check(
         "AUD-15", "arXiv:2612.31365v1 Table I",
-        "Symmetrized |dm^2_eff,i| WLS (JUNO dm^2_21) vs asymmetric NO/IO split-normal fit (7.93 vs reported 7.96)",
-        sym_dc_j, split_dc, 0.25,
-        f"~{split_dc - sym_dc_j:.2f} chi^2 units of Li & Liu's 7.96 derive from asymmetric error tails (SK, ORCA6); using PDG 7.60e-5 reproduces x_hat=1.273+-0.845 vs printed 1.27+-0.84.",
+        "Exact Eq. (3) (NO-IO)/2 symmetrized WLS (dm^2_21-independent) vs asymmetric NO/IO split-normal fit (7.934 vs reported 7.96)",
+        sym_dc_eq3, split_dc, 0.25,
+        f"~{split_dc - sym_dc_eq3:.2f} chi^2 units of Li & Liu's 7.96 derive from asymmetric error tails (SK, ORCA6); two-decimal rounded a_i introduces spurious dm^2_21 dependence (x_hat={r_ai_pdg['x_hat']:.3f}+-{r_ai_pdg['sig_x']:.3f} at 7.60e-5, matching printed 1.27+-0.84).",
     ))
 
     manual_refs = [
         {"arxiv_id": "hep-ph/0112074v2", "authors": "S. T. Petcov and M. Piai", "title": "The LMA MSW Solution of the Solar Neutrino Problem, Inverted Neutrino Mass Hierarchy and Reactor Neutrino Experiments", "journal": "Phys. Lett. B 533 (2002) 94-106", "role": "Card source 1; reactor spectral interference theory."},
         {"arxiv_id": "2206.06688v2", "authors": "G.-y. Huang and N. Nath", "title": "Inference of neutrino nature and Majorana CP phases from 0nubb decays with inverted mass ordering", "journal": "Eur. Phys. J. C 82 (2022) 838 (preprint v2 Oct 2022)", "role": "Card source 2; 0nubb IO floor & Majorana-phase benchmark."},
+        {"arxiv_id": "2107.09104", "authors": "M. Agostini, G. Benato, J. A. Detwiler, J. Menendez, and F. Vissani", "title": "Testing the Inverted Neutrino Mass Ordering with Neutrinoless Double-Beta Decay", "journal": "Phys. Rev. C 104 (2021) L042501", "role": "Prior derivation of IO m_bb minimum at m_3 = |U_e3|^2/(|U_e1|^2/m_1 - |U_e2|^2/m_2) approx 3 meV (Eq. 2; 18.4+-1.3 meV PDG, 18.6+-1.2 meV NuFIT)."},
         {"arxiv_id": "hep-ph/0503283", "authors": "H. Nunokawa, S. Parke, and R. Zukanovich Funchal", "title": "Another possible way to determine the Neutrino Mass Hierarchy", "journal": "Phys. Rev. D 72 (2005) 013009", "role": "Original effective dm^2_ee and dm^2_mumu disappearance definition."},
         {"arxiv_id": "2404.08733", "authors": "S. J. Parke and R. Zukanovich Funchal", "title": "A Mass Ordering Sum Rule for the Neutrino Disappearance Channels in T2K, NOvA and JUNO", "journal": "Phys. Rev. D 111 (2025) 013008", "role": "Explicitly credited disappearance mass-ordering sum rule (Eqs. 4-9)."},
         {"arxiv_id": "2611.21252v2", "authors": "V. Cerrone and M. Grassi", "title": "Phenomenology of neutrino mass ordering synergies in reactor, accelerator, and atmospheric neutrino experiments, and the role of the detector response", "journal": "Preprint (19 Nov 2026)", "role": "Weighted-bin-average wrong-ordering intercept framework."},

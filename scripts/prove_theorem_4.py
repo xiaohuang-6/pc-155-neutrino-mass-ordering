@@ -1,4 +1,9 @@
-"""Theorem 4: 80-dps Arb absolute mass-scale ordering thresholds, finite-m3 IO minimum dip, and DESI DR2 tension."""
+"""Theorem 4: 80-dps Arb absolute mass-scale ordering thresholds, updated Agostini et al. (2021) IO m_bb minimum, and DESI DR2 tension.
+
+The inverted-ordering m_bb minimum at finite m_3 = |U_e3|^2 / (|U_e1|^2/m_1 - |U_e2|^2/m_2) ~ 3 meV
+was already derived by Agostini, Benato, Detwiler, Menendez, and Vissani, Phys. Rev. C 104, L042501
+(2021), arXiv:2107.09104, Eq. (2). Values here update that known result with December 2026 global-fit inputs.
+"""
 
 import math
 import pathlib
@@ -47,7 +52,11 @@ def mbb_minmax_arb(m0: flint.arb, s12_2: flint.arb, s13_2: flint.arb, dm21: flin
 
 
 def mbb_io_min_stationary_arb(s12_2: flint.arb, s13_2: flint.arb, dm21: flint.arb, dm32_abs: flint.arb) -> dict:
-    """Exact proof that m_bb^{min,IO}(m3) = c13^2*(c12^2*m1 - s12^2*m2) - s13^2*m3 has its true minimum at m3* > 0!"""
+    """Updated 80-dps Arb evaluation of the known Agostini et al. (2021, PRC 104, L042501, Eq. 2) IO m_bb minimum.
+
+    Evaluates m_bb^{min,IO}(m3) = c13^2*(c12^2*m1 - s12^2*m2) - s13^2*m3 at the unique stationary point
+    m3* = |U_e3|^2 / (|U_e1|^2/m1 - |U_e2|^2/m2) > 0 (~3 meV).
+    """
     c13_2 = flint.arb(1) - s13_2
     c12_2 = flint.arb(1) - s12_2
 
@@ -86,15 +95,25 @@ def mbb_io_min_stationary_arb(s12_2: flint.arb, s13_2: flint.arb, dm21: flint.ar
     m3_star = (lo + hi) * flint.arb("0.5")
     f_star = f(m3_star)
     fpp_star = fpp(m3_star)
+    m2_star = (m3_star * m3_star + dm32_abs).sqrt()
+    m1_star = (m3_star * m3_star + dm32_abs - dm21).sqrt()
+    ue1_2 = c13_2 * c12_2
+    ue2_2 = c13_2 * s12_2
+    ue3_2 = s13_2
+    agostini_rhs = ue3_2 / (ue1_2 / m1_star - ue2_2 / m2_star)
+    agostini_res = abs(m3_star - agostini_rhs)
+    assert float(agostini_res) < 1e-70
     assert float(fpp_star) > 0 and float(f_star) < float(f0)
     assert float(abs(fp(m3_star))) < 1e-70
     return {
+        "prior_result_citation": "Agostini, Benato, Detwiler, Menendez, and Vissani, Phys. Rev. C 104, L042501 (2021), arXiv:2107.09104, Eq. (2)",
         "fp_at_m3_0": arb_str(fp0, 14),
         "mbb_IO_min_at_m3_0_meV": arb_str(f0 * flint.arb("1e3"), 16),
         "m3_star_meV": arb_str(m3_star * flint.arb("1e3"), 16),
         "mbb_IO_min_at_m3_star_meV": arb_str(f_star * flint.arb("1e3"), 16),
         "dip_meV": arb_str((f0 - f_star) * flint.arb("1e3"), 14),
         "fpp_at_m3_star_eV_inv": arb_str(fpp_star, 12),
+        "agostini_2021_fixed_point_residual_eV": f"{float(agostini_res):.3e}",
     }
 
 
@@ -334,8 +353,16 @@ def main() -> None:
     nf7_iostar = float(summary["nufit7_atm_tbl"]["io_finite_m3_minimum"]["mbb_IO_min_at_m3_star_meV"])
 
     out = {
-        "theorem": "T4_absolute_mass_scale_floors_finite_m3_dip_and_desi_dr2_tension",
+        "theorem": "T4_absolute_mass_scale_floors_agostini_2021_update_and_desi_dr2_tension",
         "precision_dps": 80,
+        "agostini_2021_prior_result": {
+            "citation": "M. Agostini, G. Benato, J. A. Detwiler, J. Menendez, and F. Vissani, Phys. Rev. C 104, L042501 (2021), arXiv:2107.09104, Eqs. (2)-(3)",
+            "doi": "10.1103/PhysRevC.104.L042501",
+            "formula": "m_3 = |U_e3|^2 / (|U_e1|^2/m_1 - |U_e2|^2/m_2) approx 3 meV",
+            "pdg_2021_mbb_min_IO_meV": [18.4, 1.3],
+            "nufit_2021_mbb_min_IO_meV": [18.6, 1.2],
+            "status_note": "Values below update the known Agostini et al. (2021) minimum with newer Dec 2026 global-fit inputs; not claimed as a new theorem.",
+        },
         "sympy_df_io_dm3_at_0": str(df0),
         "global_fit_floors": summary,
         "io_floor_shift_vs_2022_meV": {
@@ -367,7 +394,7 @@ def main() -> None:
     write_json_deterministic(DATA_DIR / "results_t4.json", out)
     print(
         f"T4 PASS: NuFIT7 S_NO={float(nf7['Sigma_min_NO_meV']):.3f} meV, S_IO={float(nf7['Sigma_min_IO_meV']):.3f} meV, "
-        f"IO mbb(0)={nf7_io0:.4f} meV, TRUE global min at m3*={float(nf7['io_finite_m3_minimum']['m3_star_meV']):.3f} meV "
+        f"IO mbb(0)={nf7_io0:.4f} meV, updated Agostini-2021 IO min at m3*={float(nf7['io_finite_m3_minimum']['m3_star_meV']):.3f} meV "
         f"-> {nf7_iostar:.4f} meV (dip={float(nf7['io_finite_m3_minimum']['dip_meV']):.4f} meV), "
         f"DESI mu=0 sig={desi_lcdm[3]['sigma_Sigma_eV']:.4f} eV, dchi2={desi_lcdm[3]['dchi2_IO_NO_at_floors']:.2f}"
     )

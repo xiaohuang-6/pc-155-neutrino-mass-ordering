@@ -128,7 +128,7 @@
       "expected": 2.9,
       "flagged": true,
       "id": "AUD-11",
-      "note": "sqrt(7.96) = 2.8213 sigma (re-derived 7-exp WLS gives dchi2 = 6.9337); paper rounds 2.82 sigma up to 2.9 sigma (0.079 sigma discrepancy).",
+      "note": "sqrt(7.96) = 2.8213 sigma (re-derived 7-exp WLS gives dchi2 = 6.9870); paper rounds 2.82 sigma up to 2.9 sigma (0.079 sigma discrepancy).",
       "rel_err": 0.027122,
       "source": "arXiv:2612.31365v1 Sec. III",
       "tolerance": 0.05
@@ -170,14 +170,14 @@
       "tolerance": 0.0
     },
     {
-      "claim": "Symmetrized |dm^2_eff,i| WLS (JUNO dm^2_21) vs asymmetric NO/IO split-normal fit (7.93 vs reported 7.96)",
-      "computed": 6.933661,
-      "diff": -1.000637,
+      "claim": "Exact Eq. (3) (NO-IO)/2 symmetrized WLS (dm^2_21-independent) vs asymmetric NO/IO split-normal fit (7.934 vs reported 7.96)",
+      "computed": 6.986964,
+      "diff": -0.947334,
       "expected": 7.934298,
       "flagged": true,
       "id": "AUD-15",
-      "note": "~1.00 chi^2 units of Li & Liu's 7.96 derive from asymmetric error tails (SK, ORCA6); using PDG 7.60e-5 reproduces x_hat=1.273+-0.845 vs printed 1.27+-0.84.",
-      "rel_err": 0.126115,
+      "note": "~0.95 chi^2 units of Li & Liu's 7.96 derive from asymmetric error tails (SK, ORCA6); two-decimal rounded a_i introduces spurious dm^2_21 dependence (x_hat=1.273+-0.845 at 7.60e-5, matching printed 1.27+-0.84).",
+      "rel_err": 0.119397,
       "source": "arXiv:2612.31365v1 Table I",
       "tolerance": 0.25
     }
@@ -198,6 +198,13 @@
       "journal": "Eur. Phys. J. C 82 (2022) 838 (preprint v2 Oct 2022)",
       "role": "Card source 2; 0nubb IO floor & Majorana-phase benchmark.",
       "title": "Inference of neutrino nature and Majorana CP phases from 0nubb decays with inverted mass ordering"
+    },
+    {
+      "arxiv_id": "2107.09104",
+      "authors": "M. Agostini, G. Benato, J. A. Detwiler, J. Menendez, and F. Vissani",
+      "journal": "Phys. Rev. C 104 (2021) L042501",
+      "role": "Prior derivation of IO m_bb minimum at m_3 = |U_e3|^2/(|U_e1|^2/m_1 - |U_e2|^2/m_2) approx 3 meV (Eq. 2; 18.4+-1.3 meV PDG, 18.6+-1.2 meV NuFIT).",
+      "title": "Testing the Inverted Neutrino Mass Ordering with Neutrinoless Double-Beta Decay"
     },
     {
       "arxiv_id": "hep-ph/0503283",
@@ -298,5 +305,5 @@
       "title": "Quantifying the sensitivity of oscillation experiments to the neutrino mass ordering"
     }
   ],
-  "manual_reading_only_count": 16
+  "manual_reading_only_count": 17
 }
