@@ -13,9 +13,12 @@
   "T4_Sigma_min_IO_meV": 99.3513948828187,
   "T4_m3_star_meV": 2.85024900823348,
   "T4_mbb_IO_global_min_meV": 18.6963439705355,
-  "T5_prem_peak_ctz": -0.825,
-  "T5_prem_peak_E_GeV": 6.75,
-  "T5_prem_peak_dP_mue": 0.479965788659431,
-  "T5_prem_peak_P_NO": 0.480441935378882,
-  "T5_prem_peak_P_IO": 0.00047614671945126
+  "T5_prem_peak_ctz": -0.838067978887242,
+  "T5_prem_peak_E_GeV": 6.4835171550562,
+  "T5_prem_peak_dP_mue": 0.493211905381708,
+  "T5_prem_peak_P_NO": 0.500223338347555,
+  "T5_prem_peak_P_IO": 0.00701143296584655,
+  "T5_prem_peak_mumu_ctz": -0.920687267118701,
+  "T5_prem_peak_mumu_E_GeV": 4.01651522796572,
+  "T5_prem_peak_mumu_dP": 0.895094219550062
 }

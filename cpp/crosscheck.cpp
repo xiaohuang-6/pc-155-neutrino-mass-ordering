@@ -232,10 +232,11 @@ int main() {
     const double sig_min_no_meV = 1000.0 * (std::sqrt(dm21) + std::sqrt(dm31));
     const double sig_min_io_meV = 1000.0 * (std::sqrt(dm32_io) + std::sqrt(dm32_io - dm21_io));
 
-    // --- T5: Exact 2-layer PREM transfer matrix peak check ---
-    auto prem_pme = [&](double ctz, double E_GeV, bool is_NO) {
+    // --- T5: Exact 2-layer PREM transfer matrix refined peak check (core-crossing + edge zoom + Nelder-Mead) ---
+    const double R_e = 6371.0, R_c = 3480.0;
+    const double cos_edge = -std::sqrt(1.0 - (R_c / R_e) * (R_c / R_e));
+    auto prem_probs = [&](double ctz, double E_GeV, bool is_NO) {
         const double c = std::abs(ctz);
-        const double R_e = 6371.0, R_c = 3480.0;
         const double L_tot = 2.0 * R_e * c;
         const double b_sq = R_e * R_e * (1.0 - c * c);
         const double Lc = (b_sq < R_c * R_c) ? 2.0 * std::sqrt(R_c * R_c - b_sq) : 0.0;
@@ -251,25 +252,69 @@ int main() {
         } else {
             S = matmul(Sm, Sm);
         }
-        return std::norm(S[0][1]);
+        return std::pair<double, double>{std::norm(S[0][1]), std::norm(S[1][1])};
     };
-    double best_dme = -1.0, best_ctz = 0.0, best_E = 0.0, best_pno = 0.0, best_pio = 0.0;
-    for (int i = 0; i <= 36; ++i) {
-        const double ctz = -1.0 + 0.90 * (static_cast<double>(i) / 36.0);
-        for (int j = 0; j <= 58; ++j) {
-            const double E = 1.5 + 14.5 * (static_cast<double>(j) / 58.0);
-            const double pno = prem_pme(ctz, E, true);
-            const double pio = prem_pme(ctz, E, false);
-            const double d = std::abs(pno - pio);
-            if (d > best_dme) {
-                best_dme = d;
-                best_ctz = ctz;
-                best_E = E;
-                best_pno = pno;
-                best_pio = pio;
+    auto refine_nm = [&](int ch, double c0, double e0, double dc, double de) {
+        struct Pt { double c, e, f; };
+        auto ev = [&](double c, double e) {
+            if (c < -1.0 || c > cos_edge || e < 1.5 || e > 16.0) return -1e9;
+            const auto pn = prem_probs(c, e, true);
+            const auto pi = prem_probs(c, e, false);
+            return (ch == 0) ? std::abs(pn.first - pi.first) : std::abs(pn.second - pi.second);
+        };
+        std::array<Pt, 3> s{{{c0, e0, ev(c0, e0)}, {c0 - dc, e0, ev(c0 - dc, e0)}, {c0, e0 + de, ev(c0, e0 + de)}}};
+        for (int it = 0; it < 120; ++it) {
+            std::sort(s.begin(), s.end(), [](const Pt& a, const Pt& b) { return a.f > b.f; });
+            const double mc = 0.5 * (s[0].c + s[1].c), me = 0.5 * (s[0].e + s[1].e);
+            const Pt xr{mc + (mc - s[2].c), me + (me - s[2].e), ev(mc + (mc - s[2].c), me + (me - s[2].e))};
+            if (xr.f > s[0].f) {
+                const Pt xe{mc + 2.0 * (xr.c - mc), me + 2.0 * (xr.e - me), ev(mc + 2.0 * (xr.c - mc), me + 2.0 * (xr.e - me))};
+                s[2] = (xe.f > xr.f) ? xe : xr;
+            } else if (xr.f > s[1].f) {
+                s[2] = xr;
+            } else {
+                const Pt xc{mc + 0.5 * (s[2].c - mc), me + 0.5 * (s[2].e - me), ev(mc + 0.5 * (s[2].c - mc), me + 0.5 * (s[2].e - me))};
+                if (xc.f > s[2].f) {
+                    s[2] = xc;
+                } else {
+                    s[1] = {s[0].c + 0.5 * (s[1].c - s[0].c), s[0].e + 0.5 * (s[1].e - s[0].e), ev(s[0].c + 0.5 * (s[1].c - s[0].c), s[0].e + 0.5 * (s[1].e - s[0].e))};
+                    s[2] = {s[0].c + 0.5 * (s[2].c - s[0].c), s[0].e + 0.5 * (s[2].e - s[0].e), ev(s[0].c + 0.5 * (s[2].c - s[0].c), s[0].e + 0.5 * (s[2].e - s[0].e))};
+                }
             }
         }
+        std::sort(s.begin(), s.end(), [](const Pt& a, const Pt& b) { return a.f > b.f; });
+        return s[0];
+    };
+    double c_me = -0.84, e_me = 6.5, b_me = -1.0;
+    double c_mm = -0.92, e_mm = 4.0, b_mm = -1.0;
+    for (int i = 0; i <= 120; ++i) {
+        const double ctz = -1.0 + (cos_edge + 1.0) * (static_cast<double>(i) / 120.0);
+        for (int j = 0; j <= 120; ++j) {
+            const double E = 1.5 + 14.5 * (static_cast<double>(j) / 120.0);
+            const auto pn = prem_probs(ctz, E, true);
+            const auto pi = prem_probs(ctz, E, false);
+            const double dme = std::abs(pn.first - pi.first);
+            const double dmm = std::abs(pn.second - pi.second);
+            if (dme > b_me) { b_me = dme; c_me = ctz; e_me = E; }
+            if (dmm > b_mm) { b_mm = dmm; c_mm = ctz; e_mm = E; }
+        }
     }
+    for (int i = 0; i <= 80; ++i) {
+        const double ctz = -0.845 + (cos_edge + 0.845) * (static_cast<double>(i) / 80.0);
+        for (int j = 0; j <= 80; ++j) {
+            const double E = 5.0 + 3.0 * (static_cast<double>(j) / 80.0);
+            const auto pn = prem_probs(ctz, E, true);
+            const auto pi = prem_probs(ctz, E, false);
+            const double dme = std::abs(pn.first - pi.first);
+            if (dme > b_me) { b_me = dme; c_me = ctz; e_me = E; }
+        }
+    }
+    const auto r_me = refine_nm(0, c_me, e_me, 2e-4, 0.03);
+    const auto r_mm = refine_nm(1, c_mm, e_mm, 1e-3, 0.05);
+    const double best_ctz = r_me.c, best_E = r_me.e;
+    const double best_pno = prem_probs(best_ctz, best_E, true).first;
+    const double best_pio = prem_probs(best_ctz, best_E, false).first;
+    const double best_dme = std::abs(best_pno - best_pio);
 
     std::cout << std::setprecision(15);
     std::cout << "{\n";
@@ -291,7 +336,10 @@ int main() {
     std::cout << "  \"T5_prem_peak_E_GeV\": " << best_E << ",\n";
     std::cout << "  \"T5_prem_peak_dP_mue\": " << best_dme << ",\n";
     std::cout << "  \"T5_prem_peak_P_NO\": " << best_pno << ",\n";
-    std::cout << "  \"T5_prem_peak_P_IO\": " << best_pio << "\n";
+    std::cout << "  \"T5_prem_peak_P_IO\": " << best_pio << ",\n";
+    std::cout << "  \"T5_prem_peak_mumu_ctz\": " << r_mm.c << ",\n";
+    std::cout << "  \"T5_prem_peak_mumu_E_GeV\": " << r_mm.e << ",\n";
+    std::cout << "  \"T5_prem_peak_mumu_dP\": " << r_mm.f << "\n";
     std::cout << "}\n";
     return 0;
 }

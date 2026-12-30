@@ -1,62 +1,77 @@
 {
-  "arb_max_unitarity_error": "9.157e-77",
-  "cos_theta_z_core_edge": -0.837638,
+  "arb_max_unitarity_error": "1.311e-76",
+  "coarse_37x59_grid_reference": {
+    "mue": {
+      "E_GeV": 6.75,
+      "L_core_km": 0.0,
+      "abs_dP_NO_IO": 0.479966,
+      "cos_tz": -0.825
+    },
+    "mumu": {
+      "E_GeV": 4.0,
+      "L_core_km": 5000.1082,
+      "abs_dP_NO_IO": 0.881786,
+      "cos_tz": -0.925
+    },
+    "note": "Earlier coarse 37x59 grid maxima retained for transparency; the old mu-e point (-0.825, 6.75 GeV) did NOT cross the core (L_core=0, mantle-only MSW resonance)."
+  },
+  "cos_theta_z_core_edge": -0.83763844,
   "nu_nubar_dilution_theorem": {
     "rows_at_prem_peak_mue": [
       {
-        "A_ideal_duality": 0.479966,
-        "A_mix_exact": 0.479966,
+        "A_ideal_duality": 0.493212,
+        "A_mix_exact": 0.493212,
         "attenuation_factor": 1.0,
         "dm21_residual": 0.0,
         "r_nubar_over_nu": 0.0
       },
       {
-        "A_ideal_duality": 0.319977,
-        "A_mix_exact": 0.325303,
-        "attenuation_factor": 0.677763,
-        "dm21_residual": 0.005326,
+        "A_ideal_duality": 0.328808,
+        "A_mix_exact": 0.336513,
+        "attenuation_factor": 0.682289,
+        "dm21_residual": 0.007705,
         "r_nubar_over_nu": 0.2
       },
       {
-        "A_ideal_duality": 0.258443,
-        "A_mix_exact": 0.265818,
-        "attenuation_factor": 0.553826,
-        "dm21_residual": 0.007375,
+        "A_ideal_duality": 0.265576,
+        "A_mix_exact": 0.276244,
+        "attenuation_factor": 0.560093,
+        "dm21_residual": 0.010669,
         "r_nubar_over_nu": 0.3
       },
       {
-        "A_ideal_duality": 0.2057,
-        "A_mix_exact": 0.21483,
-        "attenuation_factor": 0.447595,
-        "dm21_residual": 0.00913,
+        "A_ideal_duality": 0.211377,
+        "A_mix_exact": 0.224586,
+        "attenuation_factor": 0.455353,
+        "dm21_residual": 0.013209,
         "r_nubar_over_nu": 0.4
       },
       {
-        "A_ideal_duality": 0.159989,
-        "A_mix_exact": 0.170641,
-        "attenuation_factor": 0.355527,
-        "dm21_residual": 0.010652,
+        "A_ideal_duality": 0.164404,
+        "A_mix_exact": 0.179814,
+        "attenuation_factor": 0.364578,
+        "dm21_residual": 0.01541,
         "r_nubar_over_nu": 0.5
       },
       {
-        "A_ideal_duality": 0.119991,
-        "A_mix_exact": 0.131975,
-        "attenuation_factor": 0.274968,
-        "dm21_residual": 0.011984,
+        "A_ideal_duality": 0.123303,
+        "A_mix_exact": 0.14064,
+        "attenuation_factor": 0.285151,
+        "dm21_residual": 0.017337,
         "r_nubar_over_nu": 0.6
       },
       {
-        "A_ideal_duality": 0.05333,
-        "A_mix_exact": 0.067532,
-        "attenuation_factor": 0.140703,
-        "dm21_residual": 0.014203,
+        "A_ideal_duality": 0.054801,
+        "A_mix_exact": 0.075349,
+        "attenuation_factor": 0.152771,
+        "dm21_residual": 0.020547,
         "r_nubar_over_nu": 0.8
       },
       {
         "A_ideal_duality": 0.0,
-        "A_mix_exact": 0.015978,
-        "attenuation_factor": 0.03329,
-        "dm21_residual": 0.015978,
+        "A_mix_exact": 0.023116,
+        "attenuation_factor": 0.046868,
+        "dm21_residual": 0.023116,
         "r_nubar_over_nu": 1.0
       }
     ],
@@ -238,28 +253,57 @@
   },
   "precision_dps": 80,
   "prem_mantle_only_peak_mue": {
-    "E_GeV": 6.75,
-    "cos_tz": -0.825,
-    "val": 0.479966
+    "E_GeV": 6.78876786,
+    "L_core_km": 0.0,
+    "Lm_each_km": 5336.5945,
+    "classification": "mantle-only MSW resonance limit as cos_tz -> -0.83763844+ (L_core = 0)",
+    "cos_tz": -0.83763844,
+    "crosses_core": false,
+    "val": 0.48401462
   },
   "prem_mantle_only_peak_mumu": {
     "E_GeV": 1.5,
-    "cos_tz": -0.725,
-    "val": 0.559944
+    "L_core_km": 0.0,
+    "Lm_each_km": 5009.5824,
+    "classification": "mantle-only maximum at lower energy boundary E = 1.5 GeV (L_core = 0)",
+    "cos_tz": -0.78631021,
+    "crosses_core": false,
+    "val": 0.60817475
   },
   "prem_peak_mue": {
-    "E_GeV": 6.75,
-    "P_IO_anu_arb": "0.4483729479629987",
-    "P_IO_nu_arb": "0.0004761467194512550",
-    "P_NO_anu_arb": "0.0003636644744144040",
-    "P_NO_nu_arb": "0.4804419353788814",
-    "abs_dP_NO_IO": 0.479966,
-    "cos_tz": -0.825
+    "E_GeV": 6.48351724,
+    "L_core_km": 341.8509,
+    "Lm_each_km": 5168.4056,
+    "P_IO_anu_arb": "0.4531261583335852",
+    "P_IO_nu_arb": "0.007011429532347294",
+    "P_NO_anu_arb": "0.006145694229449158",
+    "P_NO_nu_arb": "0.5002233349140506",
+    "abs_dP_NO_IO": 0.49321191,
+    "classification": "core-grazing mantle-core-mantle interference maximum (crosses core; cos_tz < -0.83763844)",
+    "cos_tz": -0.83806798,
+    "crosses_core": true
   },
   "prem_peak_mumu": {
-    "E_GeV": 4.0,
-    "abs_dP_NO_IO": 0.881786,
-    "cos_tz": -0.925
+    "E_GeV": 4.01651522,
+    "L_core_km": 4869.1596,
+    "Lm_each_km": 3431.1188,
+    "P_IO_nu_arb": "0.9525549768633524",
+    "P_NO_nu_arb": "0.05746075731329191",
+    "abs_dP_NO_IO": 0.89509422,
+    "classification": "deep core-crossing mantle-core-mantle interference maximum (cos_tz < -0.83763844)",
+    "cos_tz": -0.92068727,
+    "crosses_core": true
   },
-  "theorem": "T5_prem_parametric_resonance_dilution_and_petcov_piai_optimality"
+  "scan_domain": {
+    "E_GeV": [
+      1.5,
+      16.0
+    ],
+    "cos_tz": [
+      -1.0,
+      -0.1
+    ],
+    "optimizer": "two-region grid (161x146 each + 100x100 edge band) + Nelder-Mead (xatol=1e-11, fatol=1e-14)"
+  },
+  "theorem": "T5_prem_two_layer_asymmetry_maxima_dilution_and_petcov_piai_optimality"
 }

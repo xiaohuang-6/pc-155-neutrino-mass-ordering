@@ -1,4 +1,4 @@
-"""Theorem 5: Exact 2-layer PREM parametric resonance, nu/nubar dilution, and Petcov-Piai JUNO baseline optimality."""
+"""Theorem 5: Exact 2-layer PREM ordering-asymmetry maxima (core-crossing vs mantle-only), nu/nubar dilution, and Petcov-Piai JUNO baseline optimality."""
 
 import math
 import pathlib
@@ -10,6 +10,7 @@ from _guard import DATA_DIR, arb_str, load_inputs, set_precision, write_json_det
 
 import flint
 import numpy as np
+from scipy import optimize
 import sympy as sp
 
 set_precision(80)
@@ -294,32 +295,102 @@ def main() -> None:
         "dm31": nf["dm2_3l_e3"][0] * 1e-3,
     })
 
-    # 1) Dense 2-layer PREM mantle-core-mantle scan
-    cos_grid = np.linspace(-1.0, -0.10, 37)
-    E_grid = np.linspace(1.5, 16.0, 59)
-    max_mue = {"val": -1.0, "cos_tz": 0.0, "E_GeV": 0.0}
-    max_mumu = {"val": -1.0, "cos_tz": 0.0, "E_GeV": 0.0}
-    max_mue_mantle = {"val": -1.0, "cos_tz": 0.0, "E_GeV": 0.0}
-    max_mumu_mantle = {"val": -1.0, "cos_tz": 0.0, "E_GeV": 0.0}
-    cos_core_edge = -math.sqrt(1.0 - (float(pars["R_core_km"]) / float(pars["R_earth_km"])) ** 2)
+    # 1) Exact two-region refined maximization on cos_tz in [-1.0, -0.10], E in [1.5, 16.0] GeV
+    # Split cleanly at the core-mantle boundary cusp cos_core_edge = -sqrt(1 - (R_c/R_e)^2).
+    R_e_f = float(pars["R_earth_km"])
+    R_c_f = float(pars["R_core_km"])
+    cos_core_edge = -math.sqrt(1.0 - (R_c_f / R_e_f) ** 2)
 
-    for ctz in cos_grid:
-        for E_GeV in E_grid:
-            pme_no, pmm_no, _ = prem_prob_fast_np(float(ctz), float(E_GeV), pars, True, False)
-            pme_io, pmm_io, _ = prem_prob_fast_np(float(ctz), float(E_GeV), pars, False, False)
-            dme = abs(pme_no - pme_io)
-            dmm = abs(pmm_no - pmm_io)
-            if dme > max_mue["val"]:
-                max_mue = {"val": dme, "cos_tz": float(ctz), "E_GeV": float(E_GeV), "P_NO": pme_no, "P_IO": pme_io}
-            if dmm > max_mumu["val"]:
-                max_mumu = {"val": dmm, "cos_tz": float(ctz), "E_GeV": float(E_GeV), "P_NO": pmm_no, "P_IO": pmm_io}
-            if ctz > cos_core_edge:
-                if dme > max_mue_mantle["val"]:
-                    max_mue_mantle = {"val": dme, "cos_tz": float(ctz), "E_GeV": float(E_GeV)}
-                if dmm > max_mumu_mantle["val"]:
-                    max_mumu_mantle = {"val": dmm, "cos_tz": float(ctz), "E_GeV": float(E_GeV)}
+    def eval_diff(ctz: float, E_GeV: float):
+        pme_no, pmm_no, _ = prem_prob_fast_np(ctz, E_GeV, pars, True, False)
+        pme_io, pmm_io, _ = prem_prob_fast_np(ctz, E_GeV, pars, False, False)
+        return abs(pme_no - pme_io), abs(pmm_no - pmm_io), pme_no, pme_io, pmm_no, pmm_io
 
-    # 2) Certify exact global peak unitarity & probabilities in 80-dps Arb
+    def refine_2d(channel_idx: int, init_ctz: float, init_E: float, lo_c: float, hi_c: float):
+        def negf(x):
+            ctz, E_GeV = float(x[0]), float(x[1])
+            if not (lo_c <= ctz <= hi_c and 1.5 <= E_GeV <= 16.0):
+                return 1e9
+            return -eval_diff(ctz, E_GeV)[channel_idx]
+
+        res = optimize.minimize(
+            negf, [init_ctz, init_E], method="Nelder-Mead",
+            options={"xatol": 1e-11, "fatol": 1e-14, "maxiter": 2500},
+        )
+        ctz_opt, E_opt = float(res.x[0]), float(res.x[1])
+        dme, dmm, pme_no, pme_io, pmm_no, pmm_io = eval_diff(ctz_opt, E_opt)
+        Lm, Lc = prem_2layer_lengths_km(ctz_opt, R_e_f, R_c_f)
+        return {
+            "val": dme if channel_idx == 0 else dmm,
+            "cos_tz": ctz_opt,
+            "E_GeV": E_opt,
+            "P_NO": pme_no if channel_idx == 0 else pmm_no,
+            "P_IO": pme_io if channel_idx == 0 else pmm_io,
+            "Lm_each_km": Lm,
+            "L_core_km": Lc,
+            "crosses_core": bool(Lc > 0.0),
+        }
+
+    # (a) Core-crossing region [-1.0, cos_core_edge]: broad 161x146 scan + fine 100x100 edge band
+    best_cc_mue = (-1.0, 0.0, 0.0)
+    best_cc_mumu = (-1.0, 0.0, 0.0)
+    for ctz in np.linspace(-1.0, cos_core_edge, 161):
+        for E_GeV in np.linspace(1.5, 16.0, 146):
+            dme, dmm, *_ = eval_diff(float(ctz), float(E_GeV))
+            if dme > best_cc_mue[0]:
+                best_cc_mue = (dme, float(ctz), float(E_GeV))
+            if dmm > best_cc_mumu[0]:
+                best_cc_mumu = (dmm, float(ctz), float(E_GeV))
+    for ctz in np.linspace(-0.845, cos_core_edge, 100):
+        for E_GeV in np.linspace(5.0, 8.0, 100):
+            dme, *_ = eval_diff(float(ctz), float(E_GeV))
+            if dme > best_cc_mue[0]:
+                best_cc_mue = (dme, float(ctz), float(E_GeV))
+
+    max_cc_mue = refine_2d(0, best_cc_mue[1], best_cc_mue[2], -1.0, cos_core_edge)
+    max_cc_mumu = refine_2d(1, best_cc_mumu[1], best_cc_mumu[2], -1.0, cos_core_edge)
+
+    # (b) Mantle-only region (cos_core_edge, -0.10] (L_core = 0)
+    mantle_lo = cos_core_edge + 1e-12
+    best_m_mue = (-1.0, 0.0, 0.0)
+    best_m_mumu = (-1.0, 0.0, 0.0)
+    for ctz in np.linspace(mantle_lo, -0.10, 161):
+        for E_GeV in np.linspace(1.5, 16.0, 146):
+            dme, dmm, *_ = eval_diff(float(ctz), float(E_GeV))
+            if dme > best_m_mue[0]:
+                best_m_mue = (dme, float(ctz), float(E_GeV))
+            if dmm > best_m_mumu[0]:
+                best_m_mumu = (dmm, float(ctz), float(E_GeV))
+
+    max_mue_mantle = refine_2d(0, best_m_mue[1], best_m_mue[2], mantle_lo, -0.10)
+    # Also check 1D boundary optimum at cos_tz -> cos_core_edge^+ (mantle-only MSW resonance limit)
+    res_m_edge = optimize.minimize_scalar(lambda E: -eval_diff(mantle_lo, float(E))[0], bounds=(5.0, 8.5), method="bounded")
+    if -float(res_m_edge.fun) > max_mue_mantle["val"]:
+        dme_e, _, pno_e, pio_e, _, _ = eval_diff(mantle_lo, float(res_m_edge.x))
+        Lm_e, Lc_e = prem_2layer_lengths_km(mantle_lo, R_e_f, R_c_f)
+        max_mue_mantle = {
+            "val": dme_e, "cos_tz": mantle_lo, "E_GeV": float(res_m_edge.x),
+            "P_NO": pno_e, "P_IO": pio_e, "Lm_each_km": Lm_e, "L_core_km": Lc_e, "crosses_core": bool(Lc_e > 0.0),
+        }
+    max_mumu_mantle = refine_2d(1, best_m_mumu[1], best_m_mumu[2], mantle_lo, -0.10)
+
+    # Global maxima over [-1.0, -0.10] x [1.5, 16.0] GeV
+    max_mue = max_cc_mue if max_cc_mue["val"] >= max_mue_mantle["val"] else max_mue_mantle
+    max_mumu = max_cc_mumu if max_cc_mumu["val"] >= max_mumu_mantle["val"] else max_mumu_mantle
+
+    # Also retain the coarse 37x59 grid values explicitly for provenance comparison
+    coarse_mue = (-1.0, 0.0, 0.0, 0.0)
+    coarse_mumu = (-1.0, 0.0, 0.0, 0.0)
+    for ctz in np.linspace(-1.0, -0.10, 37):
+        for E_GeV in np.linspace(1.5, 16.0, 59):
+            dme, dmm, *_ = eval_diff(float(ctz), float(E_GeV))
+            _, Lc_c = prem_2layer_lengths_km(float(ctz), R_e_f, R_c_f)
+            if dme > coarse_mue[0]:
+                coarse_mue = (dme, float(ctz), float(E_GeV), Lc_c)
+            if dmm > coarse_mumu[0]:
+                coarse_mumu = (dmm, float(ctz), float(E_GeV), Lc_c)
+
+    # 2) Certify exact global peak unitarity & probabilities in 80-dps Arb (BOTH mu-e and mu-mu!)
     hc_a = flint.arb(pars["hbar_c_eV_km"])
     v_fac_a = flint.arb(pars["rho_to_VCC_eV_per_gcm3"])
     th12 = flint.arb(pars["s12_2"]).sqrt().asin()
@@ -330,18 +401,28 @@ def main() -> None:
     U_anu = pmns_arb(th12, th23, th13, -dcp)
 
     def arb_prem_S(cos_tz: float, E_GeV: float, is_NO: bool, is_anti: bool):
-        Lm, Lc = prem_2layer_lengths_km(cos_tz, float(pars["R_earth_km"]), float(pars["R_core_km"]))
+        R_e_a = flint.arb(pars["R_earth_km"])
+        R_c_a = flint.arb(pars["R_core_km"])
+        c_a = abs(flint.arb(repr(cos_tz)))
+        L_tot_a = flint.arb(2) * R_e_a * c_a
+        b_sq_a = R_e_a * R_e_a * (flint.arb(1) - c_a * c_a)
+        if float(b_sq_a) < float(R_c_a * R_c_a):
+            Lc_a = flint.arb(2) * (R_c_a * R_c_a - b_sq_a).sqrt()
+            Lm_a = (L_tot_a - Lc_a) * flint.arb("0.5")
+        else:
+            Lc_a = flint.arb(0)
+            Lm_a = L_tot_a * flint.arb("0.5")
         U = U_anu if is_anti else U_nu
         dm31 = flint.arb(pars["dm31"]) if is_NO else -flint.arb(pars["dm31"])
         sgn = flint.arb(-1) if is_anti else flint.arb(1)
         Vm = sgn * v_fac_a * flint.arb(pars["rho_mantle_gcm3"]) * flint.arb(pars["Ye_mantle"])
         Vc = sgn * v_fac_a * flint.arb(pars["rho_core_gcm3"]) * flint.arb(pars["Ye_core"])
-        E_eV = flint.arb(str(E_GeV)) * flint.arb("1e9")
+        E_eV = flint.arb(repr(E_GeV)) * flint.arb("1e9")
         Hm = build_H_arb(flint.arb(pars["dm21"]), dm31, E_eV, Vm, U)
-        Sm = exp_minus_iHL_arb(Hm, flint.arb(str(Lm)), hc_a)
-        if Lc > 0.0:
+        Sm = exp_minus_iHL_arb(Hm, Lm_a, hc_a)
+        if float(Lc_a) > 0.0:
             Hc = build_H_arb(flint.arb(pars["dm21"]), dm31, E_eV, Vc, U)
-            Sc = exp_minus_iHL_arb(Hc, flint.arb(str(Lc)), hc_a)
+            Sc = exp_minus_iHL_arb(Hc, Lc_a, hc_a)
             return matmul3(matmul3(Sm, Sc), Sm)
         return matmul3(Sm, Sm)
 
@@ -349,10 +430,12 @@ def main() -> None:
     S_io_nu = arb_prem_S(max_mue["cos_tz"], max_mue["E_GeV"], False, False)
     S_no_anu = arb_prem_S(max_mue["cos_tz"], max_mue["E_GeV"], True, True)
     S_io_anu = arb_prem_S(max_mue["cos_tz"], max_mue["E_GeV"], False, True)
+    S_mm_no_nu = arb_prem_S(max_mumu["cos_tz"], max_mumu["E_GeV"], True, False)
+    S_mm_io_nu = arb_prem_S(max_mumu["cos_tz"], max_mumu["E_GeV"], False, False)
 
-    # Check exact unitarity ||S^dagger S - I||_max < 1e-70
+    # Check exact unitarity ||S^dagger S - I||_max < 1e-70 across both global peaks
     max_unit_err = 0.0
-    for S in (S_no_nu, S_io_nu, S_no_anu, S_io_anu):
+    for S in (S_no_nu, S_io_nu, S_no_anu, S_io_anu, S_mm_no_nu, S_mm_io_nu):
         for i in range(3):
             for j in range(3):
                 val = sum(S[k][i].conjugate() * S[k][j] for k in range(3)) - (flint.acb(1) if i == j else flint.acb(0))
@@ -363,10 +446,14 @@ def main() -> None:
     pme_io_nu_a = (S_io_nu[0][1] * S_io_nu[0][1].conjugate()).real
     pme_no_anu_a = (S_no_anu[0][1] * S_no_anu[0][1].conjugate()).real
     pme_io_anu_a = (S_io_anu[0][1] * S_io_anu[0][1].conjugate()).real
+    pmm_no_nu_a = (S_mm_no_nu[1][1] * S_mm_no_nu[1][1].conjugate()).real
+    pmm_io_nu_a = (S_mm_io_nu[1][1] * S_mm_io_nu[1][1].conjugate()).real
     assert abs(float(pme_no_nu_a) - max_mue["P_NO"]) < 1e-13
     assert abs(float(pme_io_nu_a) - max_mue["P_IO"]) < 1e-13
+    assert abs(float(pmm_no_nu_a) - max_mumu["P_NO"]) < 1e-13
+    assert abs(float(pmm_io_nu_a) - max_mumu["P_IO"]) < 1e-13
 
-    # 3) Exact nu/nubar dilution theorem & dm21 breaking check
+    # 3) Exact nu/nubar dilution theorem & dm21 breaking check (at refined global mu-e peak)
     dil_sym = dilution_sympy_check()
     A_nu = float(pme_no_nu_a - pme_io_nu_a)
     dilution_rows = []
@@ -385,26 +472,58 @@ def main() -> None:
     juno_opt = reactor_ibd_petcov_piai_scan(pars)
 
     out = {
-        "theorem": "T5_prem_parametric_resonance_dilution_and_petcov_piai_optimality",
+        "theorem": "T5_prem_two_layer_asymmetry_maxima_dilution_and_petcov_piai_optimality",
         "precision_dps": 80,
-        "cos_theta_z_core_edge": round(cos_core_edge, 6),
+        "scan_domain": {"cos_tz": [-1.0, -0.10], "E_GeV": [1.5, 16.0], "optimizer": "two-region grid (161x146 each + 100x100 edge band) + Nelder-Mead (xatol=1e-11, fatol=1e-14)"},
+        "cos_theta_z_core_edge": round(cos_core_edge, 8),
         "arb_max_unitarity_error": f"{max_unit_err:.3e}",
         "prem_peak_mue": {
-            "cos_tz": round(max_mue["cos_tz"], 5),
-            "E_GeV": round(max_mue["E_GeV"], 5),
-            "abs_dP_NO_IO": round(max_mue["val"], 6),
+            "classification": "core-grazing mantle-core-mantle interference maximum (crosses core; cos_tz < -0.83763844)",
+            "cos_tz": round(max_mue["cos_tz"], 8),
+            "E_GeV": round(max_mue["E_GeV"], 8),
+            "Lm_each_km": round(max_mue["Lm_each_km"], 4),
+            "L_core_km": round(max_mue["L_core_km"], 4),
+            "crosses_core": max_mue["crosses_core"],
+            "abs_dP_NO_IO": round(float(abs(pme_no_nu_a - pme_io_nu_a)), 8),
             "P_NO_nu_arb": arb_str(pme_no_nu_a, 16),
             "P_IO_nu_arb": arb_str(pme_io_nu_a, 16),
             "P_NO_anu_arb": arb_str(pme_no_anu_a, 16),
             "P_IO_anu_arb": arb_str(pme_io_anu_a, 16),
         },
         "prem_peak_mumu": {
-            "cos_tz": round(max_mumu["cos_tz"], 5),
-            "E_GeV": round(max_mumu["E_GeV"], 5),
-            "abs_dP_NO_IO": round(max_mumu["val"], 6),
+            "classification": "deep core-crossing mantle-core-mantle interference maximum (cos_tz < -0.83763844)",
+            "cos_tz": round(max_mumu["cos_tz"], 8),
+            "E_GeV": round(max_mumu["E_GeV"], 8),
+            "Lm_each_km": round(max_mumu["Lm_each_km"], 4),
+            "L_core_km": round(max_mumu["L_core_km"], 4),
+            "crosses_core": max_mumu["crosses_core"],
+            "abs_dP_NO_IO": round(float(abs(pmm_no_nu_a - pmm_io_nu_a)), 8),
+            "P_NO_nu_arb": arb_str(pmm_no_nu_a, 16),
+            "P_IO_nu_arb": arb_str(pmm_io_nu_a, 16),
         },
-        "prem_mantle_only_peak_mue": {k: round(v, 6) for k, v in max_mue_mantle.items()},
-        "prem_mantle_only_peak_mumu": {k: round(v, 6) for k, v in max_mumu_mantle.items()},
+        "prem_mantle_only_peak_mue": {
+            "classification": "mantle-only MSW resonance limit as cos_tz -> -0.83763844+ (L_core = 0)",
+            "cos_tz": round(max_mue_mantle["cos_tz"], 8),
+            "E_GeV": round(max_mue_mantle["E_GeV"], 8),
+            "Lm_each_km": round(max_mue_mantle["Lm_each_km"], 4),
+            "L_core_km": round(max_mue_mantle["L_core_km"], 4),
+            "crosses_core": max_mue_mantle["crosses_core"],
+            "val": round(max_mue_mantle["val"], 8),
+        },
+        "prem_mantle_only_peak_mumu": {
+            "classification": "mantle-only maximum at lower energy boundary E = 1.5 GeV (L_core = 0)",
+            "cos_tz": round(max_mumu_mantle["cos_tz"], 8),
+            "E_GeV": round(max_mumu_mantle["E_GeV"], 8),
+            "Lm_each_km": round(max_mumu_mantle["Lm_each_km"], 4),
+            "L_core_km": round(max_mumu_mantle["L_core_km"], 4),
+            "crosses_core": max_mumu_mantle["crosses_core"],
+            "val": round(max_mumu_mantle["val"], 8),
+        },
+        "coarse_37x59_grid_reference": {
+            "note": "Earlier coarse 37x59 grid maxima retained for transparency; the old mu-e point (-0.825, 6.75 GeV) did NOT cross the core (L_core=0, mantle-only MSW resonance).",
+            "mue": {"abs_dP_NO_IO": round(coarse_mue[0], 6), "cos_tz": round(coarse_mue[1], 5), "E_GeV": round(coarse_mue[2], 5), "L_core_km": round(coarse_mue[3], 4)},
+            "mumu": {"abs_dP_NO_IO": round(coarse_mumu[0], 6), "cos_tz": round(coarse_mumu[1], 5), "E_GeV": round(coarse_mumu[2], 5), "L_core_km": round(coarse_mumu[3], 4)},
+        },
         "nu_nubar_dilution_theorem": {
             "sympy_exact_ratio": dil_sym,
             "rows_at_prem_peak_mue": dilution_rows,
@@ -413,9 +532,9 @@ def main() -> None:
     }
     write_json_deterministic(DATA_DIR / "results_t5.json", out)
     print(
-        f"T5 PASS: PREM mue peak dP={max_mue['val']:.5f} at (ctz={max_mue['cos_tz']:.3f}, E={max_mue['E_GeV']:.2f} GeV), "
-        f"mumu peak dP={max_mumu['val']:.5f}, unit_err={max_unit_err:.2e}, "
-        f"JUNO L_opt(3%)={juno_opt['curves']['res_3.0pct']['L_opt_grid_km']} km, "
+        f"T5 PASS: PREM refined mue dP={float(abs(pme_no_nu_a - pme_io_nu_a)):.6f} at (ctz={max_mue['cos_tz']:.6f}, E={max_mue['E_GeV']:.4f} GeV, Lc={max_mue['L_core_km']:.1f} km), "
+        f"mumu dP={float(abs(pmm_no_nu_a - pmm_io_nu_a)):.6f} at (ctz={max_mumu['cos_tz']:.6f}, E={max_mumu['E_GeV']:.4f} GeV, Lc={max_mumu['L_core_km']:.1f} km), "
+        f"unit_err={max_unit_err:.2e}, JUNO L_opt(3%)={juno_opt['curves']['res_3.0pct']['L_opt_grid_km']} km, "
         f"elasticity={juno_opt['resolution_elasticity_dlnDchi2_dlna_at_3pct']:.3f}"
     )
 

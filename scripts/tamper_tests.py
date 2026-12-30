@@ -1,4 +1,4 @@
-"""34 adversarial tamper tests for PC-155 (math, physics, C++17, audit, manifest, optimize-refusal)."""
+"""35 adversarial tamper tests for PC-155 (math, physics, C++17, audit, manifest, optimize-refusal)."""
 
 import ast
 import json
@@ -96,6 +96,7 @@ def main() -> None:
 
     # 27-28: ISO C++17 cross-check agreement (< 1e-12 relative)
     t5_dp_arb = abs(float(t5["prem_peak_mue"]["P_NO_nu_arb"]) - float(t5["prem_peak_mue"]["P_IO_nu_arb"]))
+    t5_dmm_arb = abs(float(t5["prem_peak_mumu"]["P_NO_nu_arb"]) - float(t5["prem_peak_mumu"]["P_IO_nu_arb"]))
     c_errs = [
         abs(cpp["T1_phi_4MeV_rad"] - float(t1["parke_zf_2404_08733_offset"]["juno_phase_phi_at_4MeV_rad"])),
         abs(cpp["T2_dchi2_7exp"] - f7["dchi2_IO_NO"]),
@@ -105,6 +106,7 @@ def main() -> None:
         abs(cpp["T4_m3_star_meV"] - float(dip["m3_star_meV"])),
         abs(cpp["T4_mbb_IO_global_min_meV"] - float(dip["mbb_IO_min_at_m3_star_meV"])),
         abs(cpp["T5_prem_peak_dP_mue"] - t5_dp_arb),
+        abs(cpp["T5_prem_peak_mumu_dP"] - t5_dmm_arb),
     ]
     must_fail("T27_cpp17_crosscheck_lt_1e12", max(c_errs) < 1e-12 and cpp["T1_duality_residual"] < 1e-14, results)
     must_fail("T28_tamper_cpp17_perturbation_rejected", not (max(c_errs) + 1e-6 < 1e-12), results)
@@ -151,6 +153,23 @@ def main() -> None:
         "T34_t4_agostini_2021_formula_exact",
         float(dip["agostini_2021_fixed_point_residual_eV"]) < 1e-70
         and "L042501" in t4["agostini_2021_prior_result"]["citation"],
+        results,
+    )
+
+    # 35: Theorem 5 refined PREM peaks genuinely cross core & beat coarse 37x59 grid
+    edge = t5["cos_theta_z_core_edge"]
+    cg = t5["coarse_37x59_grid_reference"]
+    must_fail(
+        "T35_t5_core_crossing_verified",
+        t5["prem_peak_mue"]["crosses_core"] is True
+        and t5["prem_peak_mue"]["cos_tz"] < edge
+        and t5["prem_peak_mue"]["L_core_km"] > 0.0
+        and t5["prem_peak_mumu"]["crosses_core"] is True
+        and t5["prem_peak_mumu"]["cos_tz"] < edge
+        and t5["prem_peak_mumu"]["L_core_km"] > 0.0
+        and t5["prem_mantle_only_peak_mue"]["L_core_km"] == 0.0
+        and t5["prem_peak_mue"]["abs_dP_NO_IO"] > cg["mue"]["abs_dP_NO_IO"]
+        and t5["prem_peak_mumu"]["abs_dP_NO_IO"] > cg["mumu"]["abs_dP_NO_IO"],
         results,
     )
 

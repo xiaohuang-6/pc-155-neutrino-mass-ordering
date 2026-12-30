@@ -42,7 +42,7 @@ else
   python3 -B scripts/build_manifest.py check
 fi
 
-echo "=== [5/7] Running 34-test adversarial tamper suite ==="
+echo "=== [5/7] Running 35-test adversarial tamper suite ==="
 python3 -B scripts/tamper_tests.py
 
 echo "=== [6/7] Running Python -O / PYTHONOPTIMIZE=1 refusal probes ==="
